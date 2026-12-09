@@ -38,9 +38,6 @@ const PrivacyPage = ({ isMobile = false }: { isMobile?: boolean }) => {
                 <NamedSubSection sl="1">
                     1% of the transaction value as Nest Coins, on every bill payment and recharge. No limits!
                 </NamedSubSection>
-                <NamedSubSection sl="2">
-                    1% of the FD booking value as Nest Coins, up to 250.
-                </NamedSubSection>
                 <NamedSubSection sl="3">
                     500 Nest Coins on successfully creating a Nest.
                 </NamedSubSection>
