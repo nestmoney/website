@@ -52,19 +52,19 @@ const Navbar = () => {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 bg-white w-full">
-      <div className="site-container mx-auto px-[20px] md:px-[0px]">
+    <header className="top-0 z-50 bg-white w-full">
+      <div className="site-container mx-auto px-[32px] md:px-[0px]">
         <div ref={navRef} className="relative">
           {/* NAV */}
           <nav className="site-container mx-auto py-6 flex justify-between items-center">
             {/* Logo */}
             <Link href="/" aria-label="Nest Money home">
               <Image
-                src="/logo.svg"
+                src="/nm_logo_dark.png"
                 alt="Nest Money"
-                width={177}
-                height={24}
-                className="h-[20px] w-[150px] md:h-[24px] md:w-[177px]"
+                width={1080}
+                height={237}
+                className="h-[40px] md:h-[48px] w-auto"
               />
             </Link>
 
@@ -109,10 +109,9 @@ const Navbar = () => {
             <div
               className={`md:hidden absolute top-full left-0 w-full bg-white shadow-md
                 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]
-                ${
-                  open
-                    ? "translate-y-0 opacity-100 scale-100"
-                    : "-translate-y-6 opacity-0 scale-95 pointer-events-none"
+                ${open
+                  ? "translate-y-0 opacity-100 scale-100"
+                  : "-translate-y-6 opacity-0 scale-95 pointer-events-none"
                 }`}
             >
               <ul className="flex flex-col w-full py-6 text-secondary text-[18px]">

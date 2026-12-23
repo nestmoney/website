@@ -1,79 +1,129 @@
 import Image from "next/image";
-import { Links } from "../updatable";
 import Link from "next/link";
+import { Links } from "../updatable";
 import DownloadBtn from "../DownloadButton";
+
 const socials = [
   { src: "/linkedin.svg", alt: "LinkedIn", href: Links.linkedin },
   { src: "/instagram.svg", alt: "Instagram", href: Links.instagram },
   { src: "/facebook.svg", alt: "Facebook", href: Links.facebook },
-  //{ src: "/x.svg", alt: "X", href: Links.x },
 ];
+
+const pages = [
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms of Use", href: "/terms" },
+];
+
+const emails = ["support@nestmoney.in", "postcards@nestmoney.in"];
 
 const Footer = () => {
   return (
     <footer
-      className="bg-secondary py-16 md:py-30 text-secondary-text flex justify-center text-[12px] md:text-[14px]"
       id="links"
+      className="bg-secondary py-16 md:py-30 text-secondary-text text-[12px] md:text-[14px]"
     >
-      <div className="site-container mx-auto flex flex-col md:gap-16 gap-8 w-[320px] md:w-full">
-        <div className="w-full flex flex-col md:flex-row items-start md:items-center gap-8 md:gap-0 md:justify-between">
-          <Image
-            src="/iso-new.png"
-            alt="India's family finance app"
-            width={600}
-            height={90}
-            className="w-full md:w-[320px] lg:w-[600px] h-auto object-contain"
-          />
+      <div className="site-container mx-auto flex flex-col px-[32px] md:px-[0px]">
 
-          <DownloadBtn isFooter />
+        {/* Logo and crafted line */}
+        <div className="flex flex-col items-center mb-16 md:mb-30">
+          <Image
+            src="/nm_logo_light.png"
+            width={2000}
+            height={464}
+            alt="Nest Money"
+            className="w-full h-auto"
+          />
+          <p className="flex items-center gap-2 md:text-[19px]">
+            Crafted with
+            <Image
+              src="/heart.svg"
+              width={20}
+              height={20}
+              alt="love"
+              className="size-3 md:size-5 animate-heartbeat"
+            />
+            for Indian families
+          </p>
         </div>
 
-        {/* Bottom container: properly wraps all parts and takes full width */}
-        <div className="flex flex-col md:flex-row justify-between gap-8 w-full">
+        {/* Everything below the logo shares the same gap */}
+        <div className="flex flex-col gap-10">
+          <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
 
-          {/* Left */}
-          <address className="not-italic space-y-2 text-left">
-            <p className="font-semibold">Contact us</p>
-            <p>support@nestmoney.in</p>
-            <p>postcards@nestmoney.in</p>
-          </address>
+            {/* Tagline and download button */}
+            <div className="flex w-fit flex-col gap-4">
+              <Image
+                src="/security.png"
+                width={1116}
+                height={200}
+                alt="India's family finance app"
+                className="h-auto w-0 min-w-full"
+              />
+              <DownloadBtn isFooter />
+            </div>
 
-          {/* Center */}
-          <nav className="space-y-2" aria-label="Footer">
-            <p className="font-semibold">Links</p>
-            <p>
-              <Link href="/privacy">Privacy Policy</Link>
+            {/* Contact and links */}
+            <div className="flex flex-col gap-10 sm:flex-row">
+              <address className="not-italic space-y-3">
+                <p className="font-semibold text-white">Contact us</p>
+                {emails.map((email) => (
+                  <p key={email}>
+                    <a href={`mailto:${email}`} className="transition-colors hover:text-white">
+                      {email}
+                    </a>
+                  </p>
+                ))}
+              </address>
+
+              <nav className="space-y-3" aria-label="Footer">
+                <p className="font-semibold text-white">Links</p>
+                <ul className="space-y-3">
+                  {pages.map((page) => (
+                    <li key={page.href}>
+                      <Link
+                        href={page.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="transition-colors hover:text-white"
+                      >
+                        {page.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
+          </div>
+
+
+          {/* Company name and socials */}
+          <div className="flex flex-col-reverse items-start gap-4 md:flex-row md:items-center md:justify-between">
+            <p className="transition-colors">
+              © {new Date().getFullYear()} Legentree Technologies Pvt Ltd
             </p>
-            <p>
-              <Link href="/terms">Terms of Use</Link>
-            </p>
-          </nav>
-
-          {/* Right */}
-          <div className="space-y-4">
-            <p className="font-semibold">Socials</p>
 
             <ul className="flex gap-5">
-              {socials.map((icon, index) => (
-                <li key={index}>
+              {socials.map((social) => (
+                <li key={social.alt}>
                   <a
-                    href={icon.href}
+                    href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:opacity-80"
+                    aria-label={social.alt}
+                    className="block transition-colors hover:text-white"
                   >
-                    <Image src={icon.src} width={20} height={20} alt={icon.alt} />
+                    <span
+                      aria-hidden="true"
+                      className="block size-5 bg-current"
+                      style={{ mask: `url(${social.src}) center / contain no-repeat` }}
+                    />
                   </a>
                 </li>
               ))}
             </ul>
-
-            <p className="text-sm opacity-70 mt-8">
-              © {new Date().getFullYear()} Legentree Technologies Pvt Ltd
-            </p>
           </div>
 
-        </div> {/* End of bottom container */}
+        </div>
 
       </div>
     </footer>

@@ -7,15 +7,16 @@ const NamedSection = ({
   children,
   className = "",
   heading,
+  id,
 }: {
   children: ReactNode;
   heading?: string;
   className?: string;
+  id?: string;
 }) => {
   return (
-    <div
-      className={`flex flex-col heading-text font-semibold ${className} gap-4 `}
-    >
+    <div id={id}
+      className={`flex flex-col heading-text font-semibold ${className} gap-4 `}>
       <div className="flex ">
         {/* <span className=" w-[30px] shrink-0 "></span> */}
         <p>{heading ? toTitleCase(heading) : ""}</p>

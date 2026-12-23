@@ -1,25 +1,31 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap");
 @import "tailwindcss";
 
 @utility site-container {
   @apply max-w-full md:max-w-[700px] lg:max-w-[960px] xl:max-w-[1200px];
 }
 
+/* DM Serif, italic and not bold by default */
+@utility font-accent {
+  font-family: var(--font-dmserif);
+  font-weight: 400;
+  font-style: italic;
+}
+
 @theme {
   --color-primary-blue: #2B78FF;
-  /* brand */
   --color-secondary: #0A0A0A;
-  /* primary */
-  --color-secondary-text: #6b7280;
-  /* secondary */
-  --font-sans: var(--font-poppins);
-
-  --font-playfair: "Playfair Display", serif;
-
+  --color-secondary-text: #848a98;
+  --color-white: #ffffff;
   --color-lightblue: #F4F8FF;
-
   --color-green: #15803d;
-
   --color-border: #737373;
+
+  --font-sans: var(--font-poppins);
+  --font-playfair: "Playfair Display", serif;
+  --font-dmserif: "DM Serif Display", serif;
+
+  --animate-heartbeat: heartbeat 1.6s ease-in-out infinite;
 }
 
 @layer components {
@@ -31,7 +37,7 @@
 
   /* Legal Body Text */
   .text-legal {
-    @apply font-normal text-[12px] lg:text-[14px] text-secondary
+    @apply font-normal text-[12px] lg:text-[14px] text-secondary;
   }
 
   .text-responsive {
@@ -39,11 +45,11 @@
   }
 
   .heading1 {
-    @apply text-[36px] md:text-[40px] lg:text-[48px] xl:text-[56px] font-bold text-secondary leading-[1.4];
+    @apply text-[36px] md:text-[40px] lg:text-[48px] xl:text-[56px] font-semibold text-secondary leading-[1.4];
   }
 
   .heading2 {
-    @apply text-[24px] md:text-[40px] lg:text-[44px] xl:text-[52px] font-bold text-secondary leading-[1.4];
+    @apply text-[24px] md:text-[40px] lg:text-[44px] xl:text-[52px] font-semibold text-secondary leading-[1.4];
   }
 
   .small-heading1 {
@@ -53,10 +59,6 @@
   .small-body1 {
     @apply text-[14px] md:text-[24px] lg:text-[24px] xl:text-[28px] text-secondary-text leading-[1.4];
   }
-}
-
-@theme {
-  --animate-heartbeat: heartbeat 1.6s ease-in-out infinite;
 }
 
 @keyframes heartbeat {

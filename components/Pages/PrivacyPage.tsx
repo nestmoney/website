@@ -10,14 +10,11 @@ import Link from "next/link";
 import ScrollToSection from "../Typography/ScrollToSection";
 import { Suspense } from "react";
 
-const PrivacyPage = ({ showHeader = true, hideTopPadding = false }: { showHeader?: boolean, hideTopPadding?: boolean }) => {
+const PrivacyPage = ({ showHeader = true }: { showHeader?: boolean }) => {
   return (
-    <main className="min-h-screen ${hideTopPadding ? 'pt-6 pb-12' : 'py-12'} site-container mx-auto text-justify flex flex-col gap-12 w-full px-[20px] md:px-0">
-      {showHeader && (
-        <header className="h-[70px] md:h-[152px] text-[20px] md:text-[40px] font-semibold items-center bg-primary-blue text-white bg-[url('/linksPattren.svg')] bg-cover bg-center bg-no-repeat flex pl-6 md:pl-10 md:rounded-tl-[40px] md:rounded-br-[40px] rounded-tl-[24px] rounded-br-[24px]">
-          <h1>Privacy Policy</h1>
-        </header>
-      )}
+    <main className={`min-h-screen ${showHeader ? 'pb-12 pt-4' : 'py-12'} site-container mx-auto text-justify flex flex-col gap-12 w-full px-[20px] md:px-0`}>      {showHeader && (
+      <h1 className="heading1 text-primary-blue font-accent">Privacy Policy</h1>
+    )}
 
       <div className="flex flex-col gap-8">
         <Para>
@@ -41,6 +38,7 @@ const PrivacyPage = ({ showHeader = true, hideTopPadding = false }: { showHeader
           the user of the Platform. By visiting, downloading, using Nest Money
           Platform, and/or, providing Your information or availing Our Services,
           You expressly agree to be bound by this Privacy Policy as well as Our Terms of Use.
+          Capitalised terms not defined in this Privacy Policy have the meanings given in the Terms of Use.
         </Para>
         <Para>
           This Privacy Policy is published and shall be construed in accordance
@@ -308,25 +306,28 @@ const PrivacyPage = ({ showHeader = true, hideTopPadding = false }: { showHeader
             enabling access to gift card services through Hubble Money, and storage of purchase data;
           </NamedSubSection>
           <NamedSubSection sl="f">
-            secure storage of financial and identity documents uploaded by You;
+            enabling Admin-Assisted Access under the Nest feature and maintaining records of actions taken through it;
           </NamedSubSection>
           <NamedSubSection sl="g">
-            customer authentication, KYC and fraud prevention;
+            secure storage of financial and identity documents uploaded by You;
           </NamedSubSection>
           <NamedSubSection sl="h">
-            regulatory compliance and record retention;
+            customer authentication, KYC and fraud prevention;
           </NamedSubSection>
           <NamedSubSection sl="i">
-            customer support, grievance handling and to meet legal obligations;
+            regulatory compliance and record retention;
           </NamedSubSection>
           <NamedSubSection sl="j">
+            customer support, grievance handling and to meet legal obligations;
+          </NamedSubSection>
+          <NamedSubSection sl="k">
             to resolve disputes; troubleshoot problems; technical support and
             fixing bugs; help promote a safe service
           </NamedSubSection>
-          <NamedSubSection sl="k">
+          <NamedSubSection sl="l">
             platform security, system monitoring and incident detection; and
           </NamedSubSection>
-          <NamedSubSection sl="l">
+          <NamedSubSection sl="m">
             marketing and administrative communications and other information
             that may be of interest to You, only where You have provided
             separate consent.
@@ -444,9 +445,10 @@ const PrivacyPage = ({ showHeader = true, hideTopPadding = false }: { showHeader
           </div>
 
           <Para className="mt-4">
-            <Bold> Processing of data for Gift Card purchase:</Bold> When you initiate
-            a gift card purchase, your mobile number and email address will be shared
-            with Hubble Money solely for the purpose of opening the gift card session.
+            <Bold> Processing of data for Gift Card purchase:</Bold> When you initiate Nest a gift card purchase,
+            the Nest name, your mobile number and email address along with the Nest Admin’s mobile number
+            and email address will be shared with Hubble Money solely for the purpose of opening the gift card session.
+            By assuming the Admin role, the Nest Admin consents to such sharing.
           </Para>
         </Indent>
       </NumberedSection>
@@ -1055,6 +1057,10 @@ const PrivacyPage = ({ showHeader = true, hideTopPadding = false }: { showHeader
                 credit report information obtained from authorised credit
                 bureaus, strictly pursuant to Your explicit consent
               </NamedSubSection>
+              <NamedSubSection sl="e">
+                Admin-Assisted Access Records: Records of actions taken on Your behalf by a Nest Admin,
+                including the identity of the Nest Admin, the action and its time, retained as set out in Section 4.
+              </NamedSubSection>
             </>
           </NamedSection>
 
@@ -1108,9 +1114,10 @@ const PrivacyPage = ({ showHeader = true, hideTopPadding = false }: { showHeader
               </NamedSubSection>
               <NamedSubSection sl='b'>
                 certain investment data such as investment amount and date, maturity amount and date,
-                interest rate, tenure, gains, withdrawal amount and date (if applicable), and FD status
-                will be visible to other Nest Members of the same Nest. This visibility is read-only.
-                No Nest Member other than the individual investor may take any action with respect to another Nest Member’s FD Investment
+                interest rate, tenure, gains, withdrawal amount and date (if applicable),
+                and FD status will be visible to other Nest Members of the same Nest.
+                This visibility is read-only. No Nest Member other than the individual investor
+                or the Nest Admin through Admin-Assisted Access may take any action with respect to another Nest Member’s FD Investment.
               </NamedSubSection>
               <NamedSubSection sl='c'>
                 balance and redemption information of Nest Coins credited to a Nest will be visible and accessible to all Members of the Nest.
@@ -1126,6 +1133,13 @@ const PrivacyPage = ({ showHeader = true, hideTopPadding = false }: { showHeader
                 consents granted by You,
               </NamedSubSection>
               <NamedSubSection sl="f">
+                the Nest Admin may, through Admin-Assisted Access as described in Our Terms of Use,
+                access Your profile within the Nest and perform actions on Your behalf, including entering
+                information and initiating bill payments, credit report requests and investments.
+                These actions are recorded by Nest Money and You will not be notified of each of them.
+                Your other Nests are not accessible to the Nest Admin.
+              </NamedSubSection>
+              <NamedSubSection sl="g">
                 Documents uploaded to the Nest Safe are visible to other Nest
                 Members only if You explicitly choose to share them.
               </NamedSubSection>
@@ -1146,6 +1160,12 @@ const PrivacyPage = ({ showHeader = true, hideTopPadding = false }: { showHeader
                 clear and affirmative consent for the processing of Your
                 Personal Data for the purposes described in this section and
                 elsewhere in this Privacy Policy.
+              </Para>
+              <Para>
+                For Admin-Assisted Access, Your consent is given through a one-time OTP
+                sent to Your registered mobile number, or by granting it after logging in to the Platform,
+                and continues until You or the Nest Admin revokes it or it ends as set out in the Terms of Use.
+                Where a third party requires You to authenticate personally, You will be asked to do so.
               </Para>
               <Para>
                 You may withdraw or modify Your consent at any time using the
@@ -1170,6 +1190,9 @@ const PrivacyPage = ({ showHeader = true, hideTopPadding = false }: { showHeader
               <NamedSubSection sl="a">
                 <Bold>Withdraw</Bold> from a Nest or unlink Your profile from a
                 Nest;
+              </NamedSubSection>
+              <NamedSubSection sl="a">
+                <Bold>Revoke</Bold> Admin-Assisted Access at any time through the Platform;
               </NamedSubSection>
               <NamedSubSection sl="b">
                 <Bold>Correction</Bold> of inaccurate or outdated Personal Data;

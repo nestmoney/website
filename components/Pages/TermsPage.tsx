@@ -4,17 +4,15 @@ import NamedSubSection from "@/components/Typography/NamedSubSection";
 import NumberedSection from "@/components/Typography/NumberedSection";
 import Para from "@/components/Typography/Para";
 import TypoLinks from "@/components/Typography/TypoLinks";
-
+import ScrollToSection from "../Typography/ScrollToSection";
 import Link from "next/link";
 import NamedSection from "../Typography/NamedSection";
-const TermsPage = ({ showHeader = true, hideTopPadding = false }: { showHeader?: boolean, hideTopPadding?: boolean }) => {
+
+const TermsPage = ({ showHeader = true }: { showHeader?: boolean }) => {
   return (
-    <main className="min-h-screen ${hideTopPadding ? 'pt-6 pb-12' : 'py-12'} site-container mx-auto text-justify flex flex-col gap-12 w-full px-[20px] md:px-0">
-      {showHeader && (
-        <header className="h-[70px] md:h-[152px] text-[20px] md:text-[40px] font-semibold items-center bg-primary-blue text-white bg-[url('/linksPattren.svg')] bg-cover bg-center bg-no-repeat flex pl-6 md:pl-10 md:rounded-tl-[40px] md:rounded-br-[40px] rounded-tl-[24px] rounded-br-[24px]">
-          <h1>Terms of Use</h1>
-        </header>
-      )}
+    <main className={`min-h-screen ${showHeader ? 'pb-12 pt-4' : 'py-12'} site-container mx-auto text-justify flex flex-col gap-12 w-full px-[20px] md:px-0`}>      {showHeader && (
+      <h1 className="heading1 text-primary-blue font-accent">Terms of Use</h1>
+    )}
 
       <div className="flex flex-col gap-8">
         <Para>
@@ -1260,6 +1258,16 @@ const TermsPage = ({ showHeader = true, hideTopPadding = false }: { showHeader?:
             with the Platform’s authentication and consent mechanisms.
           </Para>
           <Para>
+            <Bold>“Nest Admin</Bold> means the Nest Member designated as the admin
+            of a Nest on the Platform.
+          </Para>
+          <Para>
+            <Bold>“Admin-Assisted Access”</Bold> means access by a Nest Admin, through
+            the Nest Admin’s own login and the switch-profile feature, to a Nest Member’s
+            profile within the Nest, to perform actions on that Nest Member’s behalf,
+            where that Nest Member has consented to such access.
+          </Para>
+          <Para>
             The Nest is designed as a restricted, closed user group, accessible
             only to Nest Members validly added to the same Nest. All actions,
             visibility, and data access under the Nest are strictly limited to
@@ -1322,10 +1330,10 @@ const TermsPage = ({ showHeader = true, hideTopPadding = false }: { showHeader?:
                 Nest Member, where such Nest Member has provided valid consent.
               </NamedSubSection>
               <NamedSubSection sl="iii">
-                Change or update profile pictures and related identifiers within
-                the Nest. Note that financial data is personal to each Nest
-                Member and other members of a Nest will not be able to modify
-                such data.
+                Change or update profile pictures and related identifiers within the Nest.
+                Note that financial data is personal to each Nest Member and may only be
+                modified by such Nest Member of through Admin-Assisted Access and other
+                members of a Nest will not be able to modify such data.
               </NamedSubSection>
               <Para>
                 <Bold>Visibility of Nest Member Data</Bold>: View Personal Data
@@ -1356,7 +1364,8 @@ const TermsPage = ({ showHeader = true, hideTopPadding = false }: { showHeader?:
               <Para>
                 <Bold>FD Investments:</Bold> Each Nest Member can access FD booking services.
                 FD investment details of a Nest Member will be visible to other Nest Members,
-                but no action can be taken by any Nest Member with respect to another Nest member's FD investment.
+                but no action can be taken by any Nest Member with respect to another Nest member's
+                FD investment, except for the Nest Admin through Admin-Assisted Access
               </Para>
               <Para>
                 <Bold>Nest Coins:</Bold> Each Nest Member may view the Nest Coin balance of their Nest and redeem
@@ -1415,6 +1424,42 @@ const TermsPage = ({ showHeader = true, hideTopPadding = false }: { showHeader?:
             </Indent>
           </NamedSection>
 
+
+          <NamedSection heading="Admin-Assisted Access" id="switch-profile">
+            <Indent>
+              <NamedSubSection sl="a">
+                The Nest Admin may use Admin-Assisted Access for a Nest Member only after that
+                Nest Member consents through a one-time OTP sent to the Nest Member’s registered mobile number,
+                or by granting it after logging in to the Platform. Access is limited to that Nest and does not
+                extend to the Nest Member’s other Nests.
+              </NamedSubSection>
+              <NamedSubSection sl="b">
+                Through Admin-Assisted Access, the Nest Admin may enter information and initiate actions
+                on the Nest Member’s behalf, including KYC details, bill payments, credit report requests
+                and investments. Documents in the Nest Safe remain private unless shared.
+              </NamedSubSection>
+              <NamedSubSection sl="c">
+                As between the Nest Member and Nest Money, actions taken through Admin-Assisted Access
+                are treated as authorised by the Nest Member, including any consent for sharing the
+                Nest Member’s Personal Data with Third-Party Services for that action. Such actions
+                are linked to the Nest Member’s profile, are recorded by Nest Money, and are not notified to the Nest Member individually.
+              </NamedSubSection>
+              <NamedSubSection sl="d">
+                Where a Third-Party Service requires the Nest Member to complete a step personally,
+                such as video KYC or OTP authentication, the Nest Member must complete it and the Nest Admin
+                may only assist. Nest Money is not liable where a Third-Party Service declines, delays or reverses
+                any action taken through Admin-Assisted Access.
+              </NamedSubSection>
+              <NamedSubSection sl="e">
+                Consent to Admin-Assisted Access continues until revoked by the Nest Member or the Nest Admin
+                through the Platform. It also ends if the Nest Member or the Nest Admin leaves the Nest,
+                the Admin role is transferred or Nest Admin otherwise ceases to be the admin, the Nest is terminated,
+                either Account is terminated, or Nest Money suspends it for suspected misuse. Fresh consent is required to restore it.
+              </NamedSubSection>
+            </Indent>
+          </NamedSection>
+
+
           <NamedSection heading="User Responsibility and Risk Allocation">
             <Indent className="flex flex-col gap-4">
               <div>
@@ -1423,7 +1468,7 @@ const TermsPage = ({ showHeader = true, hideTopPadding = false }: { showHeader?:
                   ensuring the accuracy of data shared;
                 </NamedSubSection>
                 <NamedSubSection sl="ii">
-                  granting consent only to trusted Nest Members;
+                  granting consent only to trusted Nest Members including consent to Admin-Assisted Access; and
                 </NamedSubSection>
                 <NamedSubSection sl="iii">
                   monitoring Nest activity affecting their data or financial
@@ -1432,10 +1477,9 @@ const TermsPage = ({ showHeader = true, hideTopPadding = false }: { showHeader?:
               </div>
 
               <Para>
-                Nest Money does not act as an agent or fiduciary between Nest
-                Members and is not responsible for disputes, misuse of
-                authority, or unauthorised actions taken by a Nest Member using
-                valid credentials or consent of another Nest Member
+                Nest Money does not act as an agent or fiduciary between Nest Members and is not responsible
+                for disputes, misuse of authority, or unauthorised actions taken by a Nest Member using valid
+                credentials or consent of another Nest Member, including through Admin-Assisted Access.
               </Para>
             </Indent>
           </NamedSection>
@@ -1763,8 +1807,8 @@ const TermsPage = ({ showHeader = true, hideTopPadding = false }: { showHeader?:
             Nest.
           </Para>
           <Para>
-            No Nest Member, other than the concerned investor, shall be permitted to initiate, modify, withdraw,
-            renew, or otherwise deal with another Nest Member’s FD.
+            No Nest Member, other than the concerned investor or the Nest Admin through Admin-Assisted Access,
+            shall be permitted to initiate, modify, withdraw, renew, or otherwise deal with another Nest Member’s FD.
           </Para>
           <Para>
             For any FD-related grievance, contact us at
@@ -1821,9 +1865,10 @@ const TermsPage = ({ showHeader = true, hideTopPadding = false }: { showHeader?:
             card purchase transaction and such transactions will solely be governed by Hubble Money’s terms and conditions.
           </Para>
           <Para>
-            Nest Money will share the Nest name and Nest Member’s mobile number and email address with Hubble Money solely for the purpose
-            of initiating the gift card purchase session. Gift card purchase data generated through Your use of Hubble Money’s platform will be
-            received and stored by Nest Money for the purpose of Nest Coin deduction and transaction records.
+            Nest Money will share the Nest name and the Nest Member and Nest Admin’s mobile number and email address irrespective of which
+            Nest Member initiates the purchase with Hubble solely for the purpose of initiating the gift card purchase session. Gift card
+            purchase data generated through Your use of Hubble’s platform will be received and stored by Nest Money for the purpose of
+            Nest Coin deduction and transaction records. By assuming the Admin role, the Nest Admin consents to such sharing.
           </Para>
           <Para>
             All payments for Your gift card purchases are processed through Hubble Money’s own payment gateway. No funds pass through Nest Money’s

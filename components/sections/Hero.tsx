@@ -54,7 +54,7 @@ const Hero = () => {
         >
           <div className="relative size-[95%] rounded-xl overflow-hidden">
             <Image
-              src="/qr_code.png"
+              src="/app_qr_code.png"
               alt="Download QR code"
               fill
               sizes="100px"
@@ -65,17 +65,17 @@ const Hero = () => {
       )}
 
       {/* Main Content */}
-      <div className=" flex flex-col gap-12 items-center justify-between">
-        <h1 id="hero-title" className="heading1 text-center">
+      <div className="flex flex-col gap-8 items-center justify-between">
+        <h1 id="hero-title" className="heading1 text-center leading-[1.2]!">
           A home for your{" "}
-          <span className="text-primary-blue">
+          <span className="font-accent text-primary-blue">
             <br className="md:hidden" /> family finances
           </span>
         </h1>
 
-        <DownloadBtn/>
+        <DownloadBtn />
 
-        <figure className="w-full pt-2 md:pt-0">
+        <figure className="w-full pt-12 md:pt-4">
           <div className="hidden md:block w-full aspect-[2048/700]">
             <video
               ref={desktopRef}

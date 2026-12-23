@@ -23,7 +23,7 @@ const DownloadBtn = ({ isFooter = false }: DownloadBtnProps) => {
 
   // 3. Return a placeholder until client-side JS kicks in to prevent layout shift
   if (!mounted) {
-    return <div className="h-[40px] w-full max-w-[316px]" aria-hidden="true" />;
+    return <div className="h-[40px] w-[150px] md:w-[316px]" aria-hidden="true" />;
   }
 
   return (
