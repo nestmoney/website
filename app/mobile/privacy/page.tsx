@@ -1,7 +1,7 @@
 import PrivacyPage from "@/components/Pages/PrivacyPage";
 
 const page = () => {
-  return <PrivacyPage showHeader={false} hideTopPadding={true} />;
+  return <PrivacyPage showHeader={false}/>;
 };
 
 export default page;
