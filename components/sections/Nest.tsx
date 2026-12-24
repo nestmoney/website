@@ -11,22 +11,14 @@ export default function NestSection() {
             <span className="text-primary-blue">Nest</span> is a shared space<br />for you and your family,<br />where everyone can<br />manage finances
             <span className="text-primary-blue font-accent"> together</span>
           </h2>
-
-          <p className="small-body1">
-            <span className="small-heading1 block">
-              <span className="text-primary-blue">Boundaries?</span> We&apos;ve got you covered!
-            </span>
-            <span className="block mt-2 lg:mt-4">
-              Easily manage finances in separate Nests,<br />
-              <span className="text-primary-blue font-accent">solo or shared </span> with your spouse or parents
-            </span>
-          </p>
         </div>
 
         <img
-          src="/nestswitchvid.gif"
-          alt="Nest switching animation"
-          className="w-[240px] md:w-[320px] lg:w-[320px] xl:w-[360px] object-cover shrink-0"
+          src="/nests.png"
+          alt="Nests"
+          height={2320}
+          width={2160}
+          className="w-[240px] md:w-[320px] lg:w-[320px] xl:w-[400px] object-cover shrink-0"
         />
       </div>
     </section>
