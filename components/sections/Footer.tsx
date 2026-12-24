@@ -20,7 +20,7 @@ const Footer = () => {
   return (
     <footer
       id="links"
-      className="bg-secondary py-16 md:py-30 text-secondary-text text-[12px] md:text-[14px]"
+      className="bg-secondary py-20 lg:py-32 text-secondary-text text-[12px] md:text-[14px]"
     >
       <div className="site-container mx-auto flex flex-col px-[32px] md:px-[0px]">
 

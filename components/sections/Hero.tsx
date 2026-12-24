@@ -3,106 +3,64 @@
 import Image from "next/image";
 import DownloadBtn from "../DownloadButton";
 import { Links } from "../updatable";
-import { useEffect, useRef } from "react";
+import NestOrbit from "./NestOrbit";
+
+const icon = (name: string) => ({ src: `/nest/${name}.svg`, alt: "" });
+
+const centerImage = { src: "/nest/icon_dark.png", alt: "Nest" };
+
+const members = ["husband", "wife", "father", "mother"].map((name) => ({
+  src: `/nest/${name}.png`,
+  alt: name,
+}));
+
+const outerMoneyElements = ["bills", "cc", "fd", "gc", "ns", "cr"].map(icon);
+
+const moneyElements = ["coin", "coin", "coin", "coin", "coin", "coin"].map(icon);
 
 const Hero = () => {
-  const desktopRef = useRef<HTMLVideoElement>(null);
-  const mobileRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const getActiveVideo = () =>
-      window.innerWidth >= 768 ? desktopRef.current : mobileRef.current;
-
-    const resumeVideo = () => {
-      if (document.visibilityState !== "visible") return;
-      const video = getActiveVideo();
-      if (!video) return;
-      if (video.paused) {
-        setTimeout(() => {
-          video.play().catch(() => { });
-        }, 200);
-      }
-    };
-
-    const handlePageShow = (e: PageTransitionEvent) => {
-      if (e.persisted) resumeVideo();
-    };
-
-    document.addEventListener("visibilitychange", resumeVideo);
-    window.addEventListener("pageshow", handlePageShow);
-
-    return () => {
-      document.removeEventListener("visibilitychange", resumeVideo);
-      window.removeEventListener("pageshow", handlePageShow);
-    };
-  }, []);
-
   return (
-    <section
-      className="mt-12"
-      aria-labelledby="hero-title"
-    >
-      <link rel="preload" as="image" href="/heroAnimePlaceholder.png" />
-      <link rel="preload" as="image" href="/heroAnimeMobPlaceholder.png" />
-
+    <section className="bg-secondary pt-20 lg:pt-12 pb-20 lg:pb-32 w-full" aria-labelledby="hero-title">
       {Links.playStore && Links.appStore && (
         <aside
-          className="fixed bottom-2 right-2 z-50 hidden md:flex bg-white size-26 rounded-xl 
-          items-center justify-center transition-transform duration-300 ease-out
-          border-[3px] border-[#2b78ff33] origin-bottom-right hover:scale-200"
+          className="fixed bottom-2 right-2 z-50 hidden md:flex size-26 items-center justify-center
+          rounded-xl border-[3px] border-[#2b78ff33] bg-white origin-bottom-right
+          transition-transform duration-300 ease-out hover:scale-200"
           aria-label="Download QR code"
         >
-          <div className="relative size-[95%] rounded-xl overflow-hidden">
+          <div className="relative size-[95%] overflow-hidden rounded-xl">
             <Image
               src="/app_qr_code.png"
               alt="Download QR code"
               fill
               sizes="100px"
-              className="object-contain size-full"
+              className="object-contain"
             />
           </div>
         </aside>
       )}
 
       {/* Main Content */}
-      <div className="flex flex-col gap-8 items-center justify-between">
-        <h1 id="hero-title" className="heading1 text-center leading-[1.2]!">
-          A home for your{" "}
-          <span className="font-accent text-primary-blue">
-            <br className="md:hidden" /> family finances
-          </span>
-        </h1>
+      <div className="site-container mx-auto flex flex-col gap-20 px-[32px] md:px-[0px] lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex w-full min-w-0 flex-col items-center gap-8 lg:flex-1 lg:items-start">
+          <h1 id="hero-title" className="heading1 w-full text-white text-center lg:text-left">
+            A home for your{" "}
+            <span className="font-accent text-primary-blue">
+              <br className="md:hidden lg:block" /> family finances
+            </span>
+          </h1>
 
-        <DownloadBtn />
+          <DownloadBtn />
+        </div>
 
-        <figure className="w-full pt-12 md:pt-4">
-          <div className="hidden md:block w-full aspect-[2048/700]">
-            <video
-              ref={desktopRef}
-              src="/heroAnime.mp4"
-              poster="/heroAnimePlaceholder.png"
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-              className="w-full h-full object-cover"
-            />
-          </div>
-
-          <div className="md:hidden w-full aspect-[1536/720]">
-            <video
-              ref={mobileRef}
-              src="/heroAnimeMob.mp4"
-              poster="/heroAnimeMobPlaceholder.png"
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="auto"
-              className="w-full h-full object-cover"
-            />
-          </div>
+        <figure className="flex w-full min-w-0 justify-center lg:flex-1 lg:justify-end">
+          <NestOrbit
+            centerImage={centerImage}
+            members={members}
+            moneyElements={moneyElements}
+            outerMoneyElements={outerMoneyElements}
+            width="min(100%, 560px)"
+          />
         </figure>
       </div>
     </section>

@@ -2,7 +2,7 @@
 
 export default function NestSection() {
   return (
-    <section id="nest" className="scroll-mt-[70px] md:scroll-mt-[74px]">
+    <section id="nest" className="scroll-mt-20 lg:scroll-mt-32">
       <div className="flex lg:flex-row flex-col gap-12 justify-between items-center">
         <div className="flex flex-col gap-12 text-center lg:text-left 
         w-full max-w-[320px] md:max-w-[680px] lg:max-w-[580px] xl:max-w-[700px] 

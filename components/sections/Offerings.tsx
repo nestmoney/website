@@ -6,7 +6,7 @@ const Offerings = () => {
   return (
     <section
       id="Offerings"
-      className="scroll-mt-[70px] md:scroll-mt-[74px] w-[320px] md:w-full mx-auto"
+      className="scroll-mt-20 lg:scroll-mt-32 w-[320px] md:w-full mx-auto"
     >
       {/* Header */}
       <div className="w-full flex items-center mb-20 lg:mb-32">
