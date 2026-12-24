@@ -6,12 +6,12 @@ import Bold from "@/components/Typography/Bold";
 
 const PrivacyPage = ({ isMobile = false }: { isMobile?: boolean }) => {
     return (
-        <section className="pb-12 site-container mx-auto w-full max-w-[640px] px-[20px] flex flex-col gap-8">
+        <section className="pb-12 site-container mx-auto w-full max-w-[640px] flex flex-col gap-8">
             <Image
-                src="/nestcoins.png"
+                src="/new_coins.png"
                 alt="Nestcoin"
-                width={1280}
-                height={568}
+                width={1448}
+                height={956}
                 priority
                 className="w-full h-auto pt-4"
             />
@@ -39,10 +39,10 @@ const PrivacyPage = ({ isMobile = false }: { isMobile?: boolean }) => {
                     1% of the transaction value as Nest Coins, on every bill payment and recharge. No limits!
                 </NamedSubSection>
                 <NamedSubSection sl="3">
-                    500 Nest Coins on successfully creating a Nest.
+                    250 Nest Coins on successfully creating a Nest.
                 </NamedSubSection>
                 <NamedSubSection sl="4">
-                    500 Nest Coins when a family member joins your Nest. Add or invite your family to earn more.
+                    250 Nest Coins when a family member joins your Nest. Add or invite your family to earn more.
                 </NamedSubSection>
             </NamedSection>
 
