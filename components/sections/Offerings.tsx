@@ -1,163 +1,245 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 
-const Offerings = () => {
-  return (
-    <section
-      id="Offerings"
-      className="scroll-mt-20 lg:scroll-mt-32 w-[320px] md:w-full mx-auto"
-    >
-      {/* Header */}
-      <div className="w-full flex items-center mb-20 lg:mb-32">
-        <div className="flex-1 border-t-1 border-dashed border-border"></div>
-        <h2 className="px-4 heading2 text-primary-blue font-accent">
-          For you & your family
-        </h2>
-        <div className="flex-1 border-t-1 border-dashed border-border"></div>
-      </div>
+const ISSUERS: { name: string; logo: string; rate: number }[] = [
+  { name: "Shriram Finance", logo: "https://blostem-assets.s3.ap-south-1.amazonaws.com/assets/Bank_NBFC_Icons/Shriram-Squircle.png", rate: 8.8 },
+  { name: "Mahindra Finance", logo: "https://blostem-assets.s3.ap-south-1.amazonaws.com/assets/Bank_NBFC_Icons/Mahindra-Squircle.png", rate: 8.55 },
+  { name: "Unity SF Bank", logo: "https://blostem-assets.s3.ap-south-1.amazonaws.com/assets/Bank_NBFC_Icons/Unity-Squircle.png", rate: 8.5 },
+  { name: "Utkarsh SF Bank", logo: "https://blostem-assets.s3.ap-south-1.amazonaws.com/assets/utkarsh_logo.png", rate: 8.5 },
+  { name: "Indian Overseas Bank", logo: "https://blostem-assets.s3.ap-south-1.amazonaws.com/assets/issuer/iob/iob_squircle.png", rate: 7.45 },
+  { name: "Bajaj Finance Ltd", logo: "https://blostem-assets.s3.ap-south-1.amazonaws.com/assets/Bank_NBFC_Icons/Bajaj-Squircle.png", rate: 8.5 },
+  { name: "Suryoday SF Bank", logo: "https://blostem-assets.s3.ap-south-1.amazonaws.com/assets/Bank_NBFC_Icons/Suryoday-Squircle.png", rate: 8.5 },
+  { name: "DCB Bank", logo: "https://blostem-assets.s3.ap-south-1.amazonaws.com/assets/issuer/dcb/dcb_circular.svg", rate: 8.3 },
+];
 
-      {/* 5 Items Container */}
-      <div className="flex flex-col gap-12">
+const SORTED_ISSUERS = [...ISSUERS].sort(
+  (a, b) => b.rate - a.rate || a.name.localeCompare(b.name)
+);
 
-        {/* Item 1: Utilities */}
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-4">
-          <Image
-            className="w-[220px] md:w-[300px] lg:w-[300px] xl:w-[340px] h-auto object-contain shrink-0"
-            src="/i_ut.png"
-            width={1020}
-            height={1240}
-            alt="ut"
-          />
+type Member = "Dad" | "Mom" | "Wife" | "Husband";
+type Activity = { who: Member; action: string; note: string };
 
-          <div className="xl:max-w-[620px] lg:max-w-[540px] text-center lg:text-left items-center lg:items-start flex flex-col gap-2">
-            <Image
-              className="w-[40px] md:w-[50px] lg:w-[70px] xl:w-[80px] h-auto object-contain shrink-0"
-              src="/ic_ut_2.png"
-              width={100}
-              height={100}
-              alt="home"
-            />
-            <h3 className="heading2">
-              Utility bills & recharges
-            </h3>
-            <p className="small-body1">
-              Manage all your household bills like<br />electricity, mobile recharges, insurance<br />premiums, LPG, and more <span className="text-primary-blue font-accent">in one place</span>
-            </p>
-          </div>
-        </div>
-
-        {/* Item 2: Credit Cards */}
-        <div className="flex flex-col lg:flex-row-reverse items-center justify-between gap-4">
-          <Image
-            className="w-[220px] md:w-[300px] lg:w-[300px] xl:w-[340px] h-auto object-contain shrink-0"
-            src="/i_cc.png"
-            width={1020}
-            height={1240}
-            alt="cc"
-          />
-
-          <div className="xl:max-w-[620px] lg:max-w-[540px] text-center lg:text-left items-center lg:items-start flex flex-col gap-2">
-            <Image
-              className="w-[40px] md:w-[50px] lg:w-[70px] xl:w-[80px] h-auto object-contain shrink-0"
-              src="/ic_cc_2.png"
-              width={100}
-              height={100}
-              alt="home"
-            />
-            <h3 className="heading2">
-              Credit card bills
-            </h3>
-            <p className="small-body1">
-              Manage all your family’s credit card bills<br /><span className="text-primary-blue font-accent">in one place</span>, get timely reminders, so no one<br />ever misses a due date
-            </p>
-          </div>
-        </div>
-
-        {/* Item 3: Fixed deposit */}
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-4">
-          <Image
-            className="w-[220px] md:w-[300px] lg:w-[300px] xl:w-[340px] h-auto object-contain shrink-0"
-            src="/i_fd.png"
-            width={1020}
-            height={1240}
-            alt="fd"
-          />
-
-          <div className="xl:max-w-[620px] lg:max-w-[540px] text-center lg:text-left items-center lg:items-start flex flex-col gap-2">
-            <Image
-              className="w-[40px] md:w-[50px] lg:w-[70px] xl:w-[80px] h-auto object-contain shrink-0"
-              src="/ic_fd_2.png"
-              width={100}
-              height={100}
-              alt="home"
-            />
-            <h3 className="heading2">
-              Fixed deposit
-            </h3>
-            <p className="small-body1">
-              Invest in <span className="text-primary-blue font-accent"> high interest rate </span> FDs offered by RBI<br />regulated Banks & NBFCs. Secure. Instant.<br />No new bank account needed
-            </p>
-          </div>
-        </div>
-
-        {/* Item 4: Nest Safe */}
-        <div className="flex flex-col lg:flex-row-reverse items-center justify-between gap-4">
-          <Image
-            className="w-[220px] md:w-[300px] lg:w-[300px] xl:w-[340px] h-auto object-contain shrink-0"
-            src="/i_ns.png"
-            width={1020}
-            height={1240}
-            alt="ns"
-          />
-
-          <div className="xl:max-w-[620px] lg:max-w-[540px] text-center lg:text-left items-center lg:items-start flex flex-col gap-2">
-            <Image
-              className="w-[40px] md:w-[50px] lg:w-[70px] xl:w-[80px] h-auto object-contain shrink-0"
-              src="/ic_ns_2.png"
-              width={100}
-              height={100}
-              alt="home"
-            />
-            <h3 className="heading2">
-              Nest safe
-            </h3>
-            <p className="small-body1">
-              Securely share important documents like<br />insurance and health cards so your family<br />can access them <span className="text-primary-blue font-accent">when it matters most</span>
-            </p>
-          </div>
-        </div>
-
-        {/* Item 5: Credit Reports */}
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-4">
-          <Image
-            className="w-[220px] md:w-[300px] lg:w-[300px] xl:w-[340px] h-auto object-contain shrink-0"
-            src="/i_cr.png"
-            width={1020}
-            height={1240}
-            alt="cr"
-          />
-
-          <div className="xl:max-w-[620px] lg:max-w-[540px] text-center lg:text-left items-center lg:items-start flex flex-col gap-2">
-            <Image
-              className="w-[40px] md:w-[50px] lg:w-[70px] xl:w-[80px] h-auto object-contain shrink-0"
-              src="/ic_cr_2.png"
-              width={100}
-              height={100}
-              alt="home"
-            />
-            <h3 className="heading2">
-              Credit reports
-            </h3>
-            <p className="small-body1">
-              Track all ongoing loans and monitor each<br />other’s credit reports to maintain your<br />family’s overall <span className="text-primary-blue font-accent">financial wellbeing</span>
-            </p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-  );
+// Files live in public/nest
+const AVATAR: Record<Member, string> = {
+  Dad: "/nest/father.png",
+  Mom: "/nest/mother.png",
+  Wife: "/nest/wife.png",
+  Husband: "/nest/husband.png",
 };
 
-export default Offerings;
+// Use \n in text to choose where the second line starts
+const FAMILY: CardProps[] = [
+  {
+    icon: "/nest/ic_bills.svg",
+    title: "Bills & recharges",
+    text: "Manage all your household bills like electricity, mobile recharge, insurance premium, and more in one place",
+    feed: [
+      { who: "Dad", action: "paid the electricity bill", note: "One less thing for Mom" },
+      { who: "Mom", action: "did a mobile recharge", note: "Dad stays connected" },
+      { who: "Husband", action: "paid the insurance premium", note: "The family stays covered" },
+    ],
+  },
+  {
+    icon: "/nest/ic_cc.svg",
+    title: "Credit card bills",
+    text: "Manage all your family’s credit card bills in one place, get timely reminders, so you never miss a due date",
+    feed: [
+      { who: "Wife", action: "paid the card bill on time", note: "Late fees avoided" },
+      { who: "Dad", action: "got a due date reminder", note: "3 days to go" },
+      { who: "Husband", action: "cleared Mom’s card bill", note: "Sorted before the due date" },
+    ],
+  },
+  {
+    icon: "/nest/ic_ns.svg",
+    title: "Nest safe",
+    text: "Store important documents like insurance, health cards, so your family can access them when it matters most",
+    feed: [
+      { who: "Husband", action: "shared a health insurance document", note: "The family can open it any time" },
+      { who: "Dad", action: "shared an insurance policy", note: "Saved in Nest safe" },
+      { who: "Mom", action: "added a health card", note: "Ready for the next visit" },
+    ],
+  },
+  {
+    icon: "/nest/ic_cr.svg",
+    title: "Credit reports",
+    text: "Track your family’s loans, credit scores and reports in one place to maintain your overall financial wellbeing",
+    feed: [
+      { who: "Mom", action: "checked her credit score", note: "Keeping an eye on it together" },
+      { who: "Dad", action: "closed a loan", note: "One less EMI for the family" },
+      { who: "Wife", action: "shared her credit report", note: "Planning the next step together" },
+    ],
+  },
+];
+
+const REWARDS: CardProps[] = [
+  { icon: "/nest/ic_coins.svg", title: "Earn Nest coins", text: "Get coins on every bill payment." },
+  { icon: "/nest/ic_gc.svg", title: "Redeem for gift cards", text: "Turn your coins into gift cards." },
+];
+
+const CARD = "p-6 rounded-[40px] [corner-shape:squircle] border border-border bg-white";
+const ARROW = "shrink-0 rounded-full border border-border bg-white p-2 active:scale-95";
+
+function Heading({ text, accent }: { text: string; accent: string }) {
+  return (
+    <h2 className="heading2 text-center">
+      {text} <span className="font-accent text-primary-blue">{accent}</span>
+    </h2>
+  );
+}
+
+function ActivityFeed({ items }: { items: Activity[] }) {
+  const [index, setIndex] = useState(0);
+  const [visible, setVisible] = useState(true);
+  const paused = useRef(false);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let timer: number | undefined;
+    let fade: number | undefined;
+    // Random gaps, so the cards don't change in a visible order
+    const random = (min: number, max: number) => min + Math.random() * (max - min);
+
+    const change = () => {
+      timer = window.setTimeout(change, random(7000, 14000));
+      if (paused.current) return;
+      setVisible(false);
+      fade = window.setTimeout(() => {
+        setIndex((i) => (i + 1) % items.length);
+        setVisible(true);
+      }, 300);
+    };
+
+    timer = window.setTimeout(change, random(1500, 6000));
+
+    return () => {
+      window.clearTimeout(timer);
+      window.clearTimeout(fade);
+    };
+  }, [items.length]);
+
+  const { who, action, note } = items[index];
+
+  return (
+    <div
+      onMouseEnter={() => (paused.current = true)}
+      onMouseLeave={() => (paused.current = false)}
+      className="mt-auto flex min-h-18 items-center rounded-full bg-primary-blue py-2 pr-6 pl-2.5 text-white"
+    >
+      <div
+        className={`flex w-full items-center gap-3 transition duration-300 motion-reduce:transition-none ${visible ? "translate-y-0 scale-100 opacity-100" : "translate-y-3 scale-95 opacity-0"
+          }`}
+      >
+        <span className="relative shrink-0">
+          <Image src={AVATAR[who]} alt="" width={48} height={48} unoptimized className="size-12 rounded-full object-cover ring-2 ring-white" />
+          <span aria-hidden="true" className="absolute -right-0.5 -bottom-0.5 flex size-3.5">
+            <span className="absolute inset-0 animate-ping rounded-full bg-emerald-300 motion-reduce:animate-none" />
+            <span className="relative size-3.5 rounded-full border-2 border-white bg-emerald-400" />
+          </span>
+        </span>
+        <div className="min-w-0">
+          <p className="text-base font-semibold leading-snug text-white">{who} {action}</p>
+          <p className="mt-0.5 text-sm text-white/80">{note}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type CardProps = { icon: string; title: string; text: string; feed?: Activity[] };
+
+function Card({ icon, title, text, feed }: CardProps) {
+  return (
+    <li
+      className={`${CARD} group relative flex flex-col gap-2`}
+    >
+      <Image
+        src={icon}
+        alt=""
+        aria-hidden="true"
+        width={100}
+        height={100}
+        className="self-end size-16 lg:size-20 rounded-full transition duration-500 group-hover:scale-110"
+      />
+      <h3 className="small-heading1">{title}</h3>
+      <p className="small-body2 whitespace-pre-line mb-3">{text}</p>
+      {feed && <ActivityFeed items={feed} />}
+    </li>
+  );
+}
+
+export default function Offerings() {
+  const listRef = useRef<HTMLUListElement>(null);
+
+  const scroll = (direction: number) => {
+    const list = listRef.current;
+    list?.scrollBy({ left: direction * list.clientWidth * 0.8, behavior: "smooth" });
+  };
+
+  return (
+    <div id="Offerings" className="w-full scroll-mt-16">
+      <div className="site-container mx-auto flex flex-col gap-20 lg:gap-32">
+        {/* 1. Fixed deposits */}
+        <section>
+          <Heading text="Grow your family's" accent="savings" />
+          <p className="small-body1 mt-2 text-center">Invest in high interest rate FDs</p>
+
+
+          <div className="mt-6 flex items-center gap-6 lg:mt-12">
+            <button type="button" onClick={() => scroll(-1)} aria-label="Previous issuers" className={`${ARROW} hidden lg:block`}>
+              <ChevronLeft className="size-6" />
+            </button>
+
+            <ul ref={listRef} className="flex min-w-0 flex-1 snap-x snap-mandatory gap-6 overflow-x-auto">
+              {SORTED_ISSUERS.map(({ name, logo, rate }) => (
+                <li
+                  key={name}
+                  className={`${CARD} flex w-min shrink-0 snap-start flex-col items-start text-left`}>
+                  <Image src={logo} alt="" width={48} height={48} unoptimized className="size-12 object-contain" />
+                  <h3 className="small-heading2 mt-2">{name}</h3>
+
+                  <div className="mt-auto pt-4">
+                    <p className="small-body2 font-normal">up to</p>
+                    <p className="highlight1 whitespace-nowrap text-green">
+                      {rate.toFixed(2)}%<span className="small-body2 font-normal"> p.a.</span>
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <button type="button" onClick={() => scroll(1)} aria-label="Next issuers" className={`${ARROW} hidden lg:block`}>
+              <ChevronRight className="size-6" />
+            </button>
+          </div>
+        </section>
+
+        {/* 2. Family */}
+        <section>
+          <Heading text="For you & your" accent="family" />
+          <ul className="mt-6 lg:mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {FAMILY.map((item) => (
+              <Card key={item.title} {...item} />
+            ))}
+          </ul>
+        </section>
+
+        {/* 3. Rewards */}
+        <section>
+          <Heading text="Pay bills, get" accent="rewarded" />
+          <ul className="mt-6 lg:mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {REWARDS.map((item) => (
+              <Card key={item.title} {...item} />
+            ))}
+          </ul>
+          <p aria-hidden="true" className="small-body2 mt-4 flex items-center justify-center gap-2">
+            Pay <ArrowRight className="size-4" /> Earn <ArrowRight className="size-4" /> Redeem
+          </p>
+        </section>
+      </div>
+    </div>
+  );
+}

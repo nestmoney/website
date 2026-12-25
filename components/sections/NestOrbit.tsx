@@ -45,6 +45,7 @@ const CSS = `
 @media (prefers-reduced-motion: reduce) { .nest-orbit, .nest-pulse { animation: none; } }
 `;
 
+
 type OrbitRingProps = {
     items: OrbitImage[];
     radius: number;
@@ -126,7 +127,7 @@ export default function NestOrbit({
             </div>
 
             <OrbitRing items={members} radius={radius(0)} size={16} startDeg={-135} imgClass="rounded-full object-cover" />
-            <OrbitRing items={moneyElements} radius={radius(2)} size={4} startDeg={-90} reverse />
+            <OrbitRing items={moneyElements} radius={radius(2)} size={6} startDeg={-60} reverse />
             <OrbitRing items={outerMoneyElements} radius={radius(3)} size={6} startDeg={-60}/>
         </div>
     );

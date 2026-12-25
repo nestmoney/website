@@ -12,6 +12,17 @@
   font-style: italic;
 }
 
+/* Hide all scrollbars */
+* {
+  scrollbar-width: none;
+  /* Chrome, Edge, Firefox, Safari 18.2+ */
+}
+
+*::-webkit-scrollbar {
+  display: none;
+  /* older Safari and Chrome */
+}
+
 @theme {
   --color-primary-blue: #2B78FF;
   --color-secondary: #0A0A0A;
@@ -21,6 +32,7 @@
   --color-lightblue: #F4F8FF;
   --color-green: #15803d;
   --color-border: #e5e7eb;
+  --color-green: #059669;
 
   --font-sans: var(--font-poppins);
   --font-playfair: "Playfair Display", serif;
@@ -53,12 +65,25 @@
     @apply text-[24px] md:text-[40px] lg:text-[44px] xl:text-[52px] font-semibold text-secondary leading-[1.4];
   }
 
+  .highlight1 {
+    @apply text-[36px] md:text-[48px] lg:text-[48px] xl:text-[48px] font-semibold text-secondary leading-[1.4];
+  }
+
   .small-heading1 {
     @apply text-[14px] md:text-[24px] lg:text-[24px] xl:text-[28px] font-semibold text-secondary leading-[1.4];
   }
 
   .small-body1 {
     @apply text-[14px] md:text-[24px] lg:text-[24px] xl:text-[28px] text-secondary-text leading-[1.4];
+  }
+
+  .small-heading2 {
+    @apply text-[14px] md:text-[18px] lg:text-[18px] xl:text-[18px] font-medium text-secondary leading-[1.4];
+  }
+
+
+  .small-body2 {
+    @apply text-[14px] md:text-[18px] lg:text-[18px] xl:text-[18px] text-secondary-text leading-[1.4];
   }
 }
 

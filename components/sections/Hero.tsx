@@ -5,7 +5,7 @@ import DownloadBtn from "../DownloadButton";
 import { Links } from "../updatable";
 import NestOrbit from "./NestOrbit";
 
-const icon = (name: string) => ({ src: `/nest/${name}.svg`, alt: "" });
+const icon = (name: string) => ({ src: `/nest/${name}.png`, alt: "" });
 
 const centerImage = { src: "/nest/icon_dark.png", alt: "Nest" };
 
@@ -16,7 +16,7 @@ const members = ["husband", "wife", "father", "mother"].map((name) => ({
 
 const outerMoneyElements = ["bills", "cc", "fd", "gc", "ns", "cr"].map(icon);
 
-const moneyElements = ["coin", "coin", "coin"].map(icon);
+const moneyElements = ["coin", "coin", "coin", "coin", "coin", "coin"].map(icon);
 
 const Hero = () => {
   return (
