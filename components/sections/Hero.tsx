@@ -16,7 +16,7 @@ const members = ["husband", "wife", "father", "mother"].map((name) => ({
 
 const outerMoneyElements = ["bills", "cc", "fd", "gc", "ns", "cr"].map(icon);
 
-const moneyElements = ["coin", "coin", "coin", "coin", "coin", "coin"].map(icon);
+const moneyElements = ["coin", "coin", "coin"].map(icon);
 
 const Hero = () => {
   return (

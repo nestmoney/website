@@ -125,9 +125,9 @@ export default function NestOrbit({
                 <img src={centerImage.src} alt={centerImage.alt} className="relative h-3/5 w-3/5 object-contain" />
             </div>
 
-            <OrbitRing items={members} radius={radius(0)} size={16} startDeg={-135} imgClass="rounded-full bg-white object-cover" />
+            <OrbitRing items={members} radius={radius(0)} size={16} startDeg={-135} imgClass="rounded-full object-cover" />
             <OrbitRing items={moneyElements} radius={radius(2)} size={4} startDeg={-90} reverse />
-            <OrbitRing items={outerMoneyElements} radius={radius(3)} size={6} startDeg={-60} />
+            <OrbitRing items={outerMoneyElements} radius={radius(3)} size={6} startDeg={-60}/>
         </div>
     );
 }
