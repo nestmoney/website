@@ -22,7 +22,7 @@ const Footer = () => {
       id="links"
       className="bg-secondary py-20 lg:py-32 text-secondary-text text-[12px] md:text-[14px]"
     >
-      <div className="site-container mx-auto flex flex-col">
+      <div className="site-container flex flex-col">
 
         {/* Logo and crafted line */}
         <div className="flex flex-col items-center mb-16 md:mb-30">

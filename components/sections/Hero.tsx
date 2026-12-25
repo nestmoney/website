@@ -41,7 +41,7 @@ const Hero = () => {
       )}
 
       {/* Main Content */}
-      <div className="site-container mx-auto flex flex-col gap-20 lg:flex-row lg:items-center lg:justify-between">
+      <div className="site-container flex flex-col gap-20 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex w-full min-w-0 flex-col items-center gap-8 lg:flex-1 lg:items-start">
           <h1 id="hero-title" className="heading1 w-full text-white text-center lg:text-left">
             A home for your{" "}

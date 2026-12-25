@@ -5,7 +5,7 @@ import Bold from "@/components/Typography/Bold";
 
 const page = () => {
   return (
-    <main className="p-[20px] flex flex-col gap-4 w-full px-[20px] site-container mx-auto text-justify">
+    <main className="p-[20px] flex flex-col gap-4 px-[20px] site-container text-justify">
       <Para>
         This End User Agreement (the “Agreement”) is made between you (the
         “User” or “You”) and Nest Money (Legentree Technologies Pvt Ltd)
