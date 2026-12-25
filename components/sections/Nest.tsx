@@ -29,11 +29,7 @@ export default function NestSection() {
 
           <div>
             <p className="small-heading1">Choose what you share</p>
-            <p className="small-body1">
-              Manage money in separate Nests,
-              <br />
-              <span className="font-accent text-primary-blue">solo or shared</span>
-            </p>
+            <p className="small-body1"> You can manage money in separate Nests</p>
           </div>
         </div>
 

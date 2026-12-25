@@ -66,24 +66,20 @@
     @apply text-[24px] md:text-[40px] lg:text-[44px] xl:text-[52px] font-semibold text-secondary;
   }
 
-  .highlight1 {
-    @apply text-[32px] md:text-[40px] lg:text-[44px] font-semibold text-secondary;
-  }
-
   .small-heading1 {
-    @apply text-[20px] md:text-[22px] lg:text-[24px] font-semibold text-secondary;
+    @apply text-[20px] md:text-[24px] lg:text-[24px] xl:text-[28px] font-semibold text-secondary;
   }
 
   .small-body1 {
-    @apply text-[16px] md:text-[18px] lg:text-[20px] font-normal text-secondary-text;
+    @apply text-[16px] md:text-[20px] lg:text-[20px] xl:text-[24px] font-normal text-secondary-text;
   }
 
   .small-heading2 {
-    @apply text-[16px] md:text-[18px] font-medium text-secondary leading-[1.4];
+    @apply text-[12px] md:text-[16px] font-medium text-secondary;
   }
 
   .small-body2 {
-    @apply text-[14px] md:text-[16px] font-normal text-secondary-text leading-[1.7];
+    @apply text-[12px] md:text-[16px] font-normal text-secondary-text;
   }
 }
 

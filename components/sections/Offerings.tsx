@@ -207,7 +207,7 @@ export default function Offerings() {
 
                 <div className="mt-auto pt-4">
                   <p className="small-body2 font-normal">up to</p>
-                  <p className="highlight1 whitespace-nowrap text-green">
+                  <p className="heading2 whitespace-nowrap text-green">
                     {rate.toFixed(2)}%<span className="small-body2 font-normal"> p.a.</span>
                   </p>
                 </div>
