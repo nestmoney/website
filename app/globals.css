@@ -23,6 +23,10 @@
   /* older Safari and Chrome */
 }
 
+@keyframes nest-marquee {
+  to { transform: translateX(-50%); }
+}
+
 @theme {
   --color-primary-blue: #2B78FF;
   --color-secondary: #0A0A0A;

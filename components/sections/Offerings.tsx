@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
+import MovingList from "./MovingList";
 
 const ISSUERS: { name: string; logo: string; rate: number }[] = [
   { name: "Shriram Finance", logo: "https://blostem-assets.s3.ap-south-1.amazonaws.com/assets/Bank_NBFC_Icons/Shriram-Squircle.png", rate: 8.8 },
@@ -173,6 +174,8 @@ function Card({ icon, title, text, feed }: CardProps) {
       />
       <h3 className="small-heading1">{title}</h3>
       <p className="small-body2 whitespace-pre-line mb-2">{text}</p>
+
+      <MovingList title={title} />
       {/* {feed && <ActivityFeed items={feed} />} */}
     </li>
   );
