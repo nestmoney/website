@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Poppins } from "next/font/google";
 import { Playfair_Display } from "next/font/google";
 import { DM_Serif_Display } from "next/font/google";
@@ -27,6 +27,12 @@ const dmserifdisplay = DM_Serif_Display({
   style: ["normal", "italic"],
   variable: "--font-dm-serif",
 });
+
+export const viewport: Viewport = {
+  themeColor: "#oaoaoa",
+  colorScheme: "dark",
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://nestmoney.in"),
@@ -128,7 +134,6 @@ export const metadata: Metadata = {
     "al:web:url": "https://nestmoney.in",
   },
 };
-
 
 export default function RootLayout({
   children,
