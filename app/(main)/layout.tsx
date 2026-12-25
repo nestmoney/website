@@ -132,10 +132,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-  header,
 }: {
   children: React.ReactNode;
-  header: React.ReactNode;
 }) {
   return (
     <html lang="en" className={`${poppins.variable} ${playfair.variable} ${dmserifdisplay.variable} scroll-smooth`}>
