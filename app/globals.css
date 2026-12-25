@@ -66,6 +66,10 @@
     @apply text-[24px] md:text-[40px] lg:text-[44px] xl:text-[52px] font-semibold text-secondary;
   }
 
+  .highlight {
+    @apply text-[24px] md:text-[32px] font-semibold text-secondary;
+  }
+
   .small-heading1 {
     @apply text-[20px] md:text-[24px] lg:text-[24px] xl:text-[28px] font-semibold text-secondary;
   }

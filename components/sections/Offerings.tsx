@@ -79,7 +79,7 @@ const REWARDS: CardProps[] = [
   { icon: "/nest/ic_gc.svg", title: "Redeem for gift cards", text: "Turn your coins into gift cards." },
 ];
 
-const CARD = "p-4 lg:p-6 rounded-[12px] lg:rounded-[20px] [corner-shape:squircle] border border-border bg-white";
+const CARD = "p-4 lg:p-6 rounded-[12px] md:rounded-[20px] [corner-shape:squircle] border border-border bg-white";
 const ARROW = "shrink-0 rounded-full border border-border bg-white p-2 active:scale-95";
 
 function Heading({
@@ -207,7 +207,7 @@ export default function Offerings() {
 
                 <div className="mt-auto pt-4">
                   <p className="small-body2 font-normal">up to</p>
-                  <p className="heading2 whitespace-nowrap text-green">
+                  <p className="highlight whitespace-nowrap text-green">
                     {rate.toFixed(2)}%<span className="small-body2 font-normal"> p.a.</span>
                   </p>
                 </div>
