@@ -172,7 +172,7 @@ function Card({ icon, title, text, feed }: CardProps) {
         className="self-end size-12 lg:size-16 rounded-full transition duration-500 group-hover:scale-110"
       />
       <h3 className="small-heading1">{title}</h3>
-      <p className="small-body2 whitespace-pre-line mb-3">{text}</p>
+      <p className="small-body2 whitespace-pre-line mb-2">{text}</p>
       {/* {feed && <ActivityFeed items={feed} />} */}
     </li>
   );
