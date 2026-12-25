@@ -5,6 +5,8 @@ import { DM_Serif_Display } from "next/font/google";
 import "../globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/sections/Footer";
+import HomeOnly from "@/components/HomeOnly";
+import Hero from "@/components/sections/Hero";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -127,15 +129,21 @@ export const metadata: Metadata = {
   },
 };
 
+
 export default function RootLayout({
   children,
+  header,
 }: {
   children: React.ReactNode;
+  header: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${poppins.variable} scroll-smooth`}>
+    <html lang="en" className={`${poppins.variable} ${playfair.variable} ${dmserifdisplay.variable} scroll-smooth`}>
       <body className="font-sans antialiased bg-secondary text-secondary">
         <Navbar />
+        <HomeOnly>
+          <Hero />
+        </HomeOnly>
         <div className="bg-bg rounded-[30px] lg:rounded-[42px] overflow-hidden">
           {children}
         </div>
