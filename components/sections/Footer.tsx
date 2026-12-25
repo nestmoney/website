@@ -40,7 +40,7 @@ const Footer = () => {
               width={20}
               height={20}
               alt="love"
-              className="size-3 md:size-5 animate-heartbeat"
+              className="h-auto w-3 md:w-5 animate-heartbeat"
             />
             for Indian families
           </p>

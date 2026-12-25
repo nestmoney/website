@@ -15,11 +15,12 @@
 @theme {
   --color-primary-blue: #2B78FF;
   --color-secondary: #0A0A0A;
+  --color-bg: #f9fafb;
   --color-secondary-text: #848a98;
   --color-white: #ffffff;
   --color-lightblue: #F4F8FF;
   --color-green: #15803d;
-  --color-border: #737373;
+  --color-border: #e5e7eb;
 
   --font-sans: var(--font-poppins);
   --font-playfair: "Playfair Display", serif;

@@ -12,7 +12,7 @@ import { Suspense } from "react";
 
 const PrivacyPage = ({ showHeader = true }: { showHeader?: boolean }) => {
   return (
-    <main className="min-h-screen w-full bg-white">
+    <main className="min-h-screen w-full bg-bg">
       <div className={`${showHeader ? 'py-12' : 'pb-12'} site-container mx-auto text-justify flex flex-col gap-12 w-full px-[20px] md:px-0`}>
         {showHeader && (
           <h1 className="heading1 text-primary-blue font-accent">Privacy Policy</h1>
