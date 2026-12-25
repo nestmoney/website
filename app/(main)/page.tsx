@@ -5,14 +5,12 @@ import Hero from "@/components/sections/Hero";
 
 export default function Main() {
   return (
-    <main className="flex flex-col bg-secondary">
+    <main className="flex flex-col">
       <Hero />
-      <div className="bg-bg rounded-[30px] lg:rounded-[42px] py-20 lg:py-32">
-        <div className="site-container flex flex-col gap-20 lg:gap-32">
-          <Nest />
-          <Offerings />
-          <Partners />
-        </div>
+      <div className="site-container py-20 lg:py-32 flex flex-col gap-20 lg:gap-32">
+        <Nest />
+        <Offerings />
+        <Partners />
       </div>
     </main>
   );

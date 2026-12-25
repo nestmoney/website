@@ -136,7 +136,9 @@ export default function RootLayout({
     <html lang="en" className={`${poppins.variable} scroll-smooth`}>
       <body className="font-sans antialiased bg-secondary text-secondary">
         <Navbar />
-        {children}
+        <div className="bg-bg rounded-[30px] lg:rounded-[42px] overflow-hidden">
+          {children}
+        </div>
         <Footer />
 
         {/* Structured Data for SEO */}

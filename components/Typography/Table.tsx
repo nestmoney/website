@@ -32,8 +32,8 @@ const data: TableRow[] = [
     lawfulBasis: "Explicit consent",
   },
   {
-    category: "Fraud and security logs",
-    purpose: "Platform security, fraud prevention",
+    category: "Fraud and security logs and records of Admin-Assisted Access",
+    purpose: "Platform security, fraud prevention, accountability for actions taken on a User’s behalf",
     lawfulBasis: "Legitimate use",
   },
   {
