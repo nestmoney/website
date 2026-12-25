@@ -25,7 +25,9 @@ export default function NestSection() {
         <img
           src="/nest_switch.gif"
           alt="Nest switching animation"
-          className="w-[200px] md:w-[280px] lg:w-[280px] xl:w-[320px] object-cover shrink-0"
+          className="w-[200px] md:w-[280px] lg:w-[280px] xl:w-[320px] object-cover shrink-0
+          drop-shadow-[0_12px_24px_rgba(0,0,0,0.12)]
+          "
         />
       </div>
     </section>

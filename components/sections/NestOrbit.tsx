@@ -18,15 +18,17 @@ type NestOrbitProps = {
 
 const RINGS = 5;
 const RING_GAP = 6;
-const COLOR = "var(--color-primary-blue, #2b78ff)";
-const tint = (pct: number) => `color-mix(in srgb, ${COLOR} ${pct}%, transparent)`;
+const RING_COLOR = "#4b5563";
+const GLOW_COLOR = "var(--color-primary-blue)";
+const RING_OPACITY = [0.5, 0.4, 0.3, 0.2, 0.1];
 
 /** Radius of a ring (0 = innermost), as a % of the container width */
 const radius = (ring: number) => 50 - (RINGS - 1 - ring) * RING_GAP;
 
-const RING_STYLES: CSSProperties[] = Array.from({ length: RINGS }, (_, ring) => ({
+const RING_STYLES: CSSProperties[] = RING_OPACITY.map((opacity, ring) => ({
     inset: `${50 - radius(ring)}%`,
-    borderColor: tint(70 - (ring * (70 - 16)) / (RINGS - 1)),
+    borderColor: RING_COLOR,
+    opacity,
 }));
 
 const CSS = `
@@ -39,7 +41,7 @@ const CSS = `
 @keyframes nest-orbit {
     to { transform: rotate(calc(var(--a) + 360deg)) translateX(var(--r)) rotate(calc(-1 * var(--a) - 360deg)); }
 }
-@keyframes nest-pulse { 50% { transform: scale(1.5); opacity: .8; } }
+@keyframes nest-pulse { 50% { transform: scale(1.5); opacity: .5; } }
 @media (prefers-reduced-motion: reduce) { .nest-orbit, .nest-pulse { animation: none; } }
 `;
 
@@ -117,8 +119,8 @@ export default function NestOrbit({
             <div className="absolute left-1/2 top-1/2 flex aspect-square w-[22%] -translate-x-1/2 -translate-y-1/2 items-center justify-center">
                 <div
                     aria-hidden="true"
-                    className="nest-pulse absolute inset-0 rounded-full"
-                    style={{ background: `radial-gradient(closest-side, ${tint(60)}, transparent)` }}
+                    className="nest-pulse absolute inset-0 rounded-full opacity-60"
+                    style={{ background: `radial-gradient(closest-side, ${GLOW_COLOR}, transparent)` }}
                 />
                 <img src={centerImage.src} alt={centerImage.alt} className="relative h-3/5 w-3/5 object-contain" />
             </div>
