@@ -40,7 +40,7 @@ const Navbar = () => {
 
   return (
     <header ref={navRef} className="relative z-50 w-full">
-      <nav className="site-container mx-auto flex items-center justify-between px-[32px] py-6 text-white md:px-[0px]">
+      <nav className="site-container mx-auto flex items-center justify-between py-6 text-white">
 
         <Link href="/" aria-label="Nest Money home">
           <Image

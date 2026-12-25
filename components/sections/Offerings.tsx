@@ -79,13 +79,23 @@ const REWARDS: CardProps[] = [
   { icon: "/nest/ic_gc.svg", title: "Redeem for gift cards", text: "Turn your coins into gift cards." },
 ];
 
-const CARD = "p-6 rounded-[40px] [corner-shape:squircle] border border-border bg-white";
+const CARD = "p-6 lg:p-6 rounded-[30px] lg:rounded-[40px] [corner-shape:squircle] border border-border bg-white";
 const ARROW = "shrink-0 rounded-full border border-border bg-white p-2 active:scale-95";
 
-function Heading({ text, accent }: { text: string; accent: string }) {
+function Heading({
+  text,
+  accent,
+  br = false,
+}: {
+  text: string;
+  accent: string;
+  br?: boolean;
+}) {
   return (
     <h2 className="heading2 text-center">
-      {text} <span className="font-accent text-primary-blue">{accent}</span>
+      {text}
+      {br ? <br /> : " "}
+      <span className="font-accent text-primary-blue">{accent}</span>
     </h2>
   );
 }
@@ -104,7 +114,7 @@ function ActivityFeed({ items }: { items: Activity[] }) {
     const random = (min: number, max: number) => min + Math.random() * (max - min);
 
     const change = () => {
-      timer = window.setTimeout(change, random(7000, 14000));
+      timer = window.setTimeout(change, random(3000, 6000));
       if (paused.current) return;
       setVisible(false);
       fade = window.setTimeout(() => {
@@ -113,7 +123,7 @@ function ActivityFeed({ items }: { items: Activity[] }) {
       }, 300);
     };
 
-    timer = window.setTimeout(change, random(1500, 6000));
+    timer = window.setTimeout(change, random(3000, 6000));
 
     return () => {
       window.clearTimeout(timer);
@@ -127,12 +137,10 @@ function ActivityFeed({ items }: { items: Activity[] }) {
     <div
       onMouseEnter={() => (paused.current = true)}
       onMouseLeave={() => (paused.current = false)}
-      className="mt-auto flex min-h-18 items-center rounded-full bg-primary-blue py-2 pr-6 pl-2.5 text-white"
-    >
+      className="mt-auto flex min-h-18 items-center rounded-full bg-primary-blue py-2 pr-6 pl-2.5 text-white">
       <div
         className={`flex w-full items-center gap-3 transition duration-300 motion-reduce:transition-none ${visible ? "translate-y-0 scale-100 opacity-100" : "translate-y-3 scale-95 opacity-0"
-          }`}
-      >
+          }`}>
         <span className="relative shrink-0">
           <Image src={AVATAR[who]} alt="" width={48} height={48} unoptimized className="size-12 rounded-full object-cover ring-2 ring-white" />
           <span aria-hidden="true" className="absolute -right-0.5 -bottom-0.5 flex size-3.5">
@@ -141,7 +149,7 @@ function ActivityFeed({ items }: { items: Activity[] }) {
           </span>
         </span>
         <div className="min-w-0">
-          <p className="text-base font-semibold leading-snug text-white">{who} {action}</p>
+          <p className="text-base font-medium leading-snug text-white">{who} {action}</p>
           <p className="mt-0.5 text-sm text-white/80">{note}</p>
         </div>
       </div>
@@ -154,8 +162,7 @@ type CardProps = { icon: string; title: string; text: string; feed?: Activity[] 
 function Card({ icon, title, text, feed }: CardProps) {
   return (
     <li
-      className={`${CARD} group relative flex flex-col gap-2`}
-    >
+      className={`${CARD} group relative flex flex-col gap-2`}>
       <Image
         src={icon}
         alt=""
@@ -166,7 +173,7 @@ function Card({ icon, title, text, feed }: CardProps) {
       />
       <h3 className="small-heading1">{title}</h3>
       <p className="small-body2 whitespace-pre-line mb-3">{text}</p>
-      {feed && <ActivityFeed items={feed} />}
+      {/* {feed && <ActivityFeed items={feed} />} */}
     </li>
   );
 }
@@ -180,66 +187,64 @@ export default function Offerings() {
   };
 
   return (
-    <div id="Offerings" className="w-full scroll-mt-16">
-      <div className="site-container mx-auto flex flex-col gap-20 lg:gap-32">
-        {/* 1. Fixed deposits */}
-        <section>
-          <Heading text="Grow your family's" accent="savings" />
-          <p className="small-body1 mt-2 text-center">Invest in high interest rate FDs</p>
+    <div id="Offerings" className="w-full scroll-mt-16 flex flex-col gap-20 lg:gap-32">
+      {/* 1. Fixed deposits */}
+      <section>
+        <Heading text="Grow your savings" accent="as a team" br />
 
+        <div className="mt-6 lg:mt-12 flex items-center gap-6">
+          <button type="button" onClick={() => scroll(-1)} aria-label="Previous issuers" className={`${ARROW} hidden lg:block`}>
+            <ChevronLeft className="size-6" />
+          </button>
 
-          <div className="mt-6 flex items-center gap-6 lg:mt-12">
-            <button type="button" onClick={() => scroll(-1)} aria-label="Previous issuers" className={`${ARROW} hidden lg:block`}>
-              <ChevronLeft className="size-6" />
-            </button>
+          <ul ref={listRef} className="flex min-w-0 flex-1 snap-x snap-mandatory gap-6 overflow-x-auto">
+            {SORTED_ISSUERS.map(({ name, logo, rate }) => (
+              <li
+                key={name}
+                className={`${CARD} flex w-min shrink-0 snap-start flex-col items-start text-left`}>
+                <Image src={logo} alt="" width={48} height={48} unoptimized className="size-12 object-contain" />
+                <h3 className="small-heading2 mt-2">{name}</h3>
 
-            <ul ref={listRef} className="flex min-w-0 flex-1 snap-x snap-mandatory gap-6 overflow-x-auto">
-              {SORTED_ISSUERS.map(({ name, logo, rate }) => (
-                <li
-                  key={name}
-                  className={`${CARD} flex w-min shrink-0 snap-start flex-col items-start text-left`}>
-                  <Image src={logo} alt="" width={48} height={48} unoptimized className="size-12 object-contain" />
-                  <h3 className="small-heading2 mt-2">{name}</h3>
-
-                  <div className="mt-auto pt-4">
-                    <p className="small-body2 font-normal">up to</p>
-                    <p className="highlight1 whitespace-nowrap text-green">
-                      {rate.toFixed(2)}%<span className="small-body2 font-normal"> p.a.</span>
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-
-            <button type="button" onClick={() => scroll(1)} aria-label="Next issuers" className={`${ARROW} hidden lg:block`}>
-              <ChevronRight className="size-6" />
-            </button>
-          </div>
-        </section>
-
-        {/* 2. Family */}
-        <section>
-          <Heading text="For you & your" accent="family" />
-          <ul className="mt-6 lg:mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {FAMILY.map((item) => (
-              <Card key={item.title} {...item} />
+                <div className="mt-auto pt-4">
+                  <p className="small-body2 font-normal">up to</p>
+                  <p className="highlight1 whitespace-nowrap text-green">
+                    {rate.toFixed(2)}%<span className="small-body2 font-normal"> p.a.</span>
+                  </p>
+                </div>
+              </li>
             ))}
           </ul>
-        </section>
 
-        {/* 3. Rewards */}
-        <section>
-          <Heading text="Pay bills, get" accent="rewarded" />
-          <ul className="mt-6 lg:mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {REWARDS.map((item) => (
-              <Card key={item.title} {...item} />
-            ))}
-          </ul>
-          <p aria-hidden="true" className="small-body2 mt-4 flex items-center justify-center gap-2">
-            Pay <ArrowRight className="size-4" /> Earn <ArrowRight className="size-4" /> Redeem
-          </p>
-        </section>
-      </div>
+          <button type="button" onClick={() => scroll(1)} aria-label="Next issuers" className={`${ARROW} hidden lg:block`}>
+            <ChevronRight className="size-6" />
+          </button>
+        </div>
+      </section>
+
+      {/* 2. Family */}
+      <section>
+        <Heading text="For you & your" accent="family" />
+
+        <ul className="mt-6 lg:mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {FAMILY.map((item) => (
+            <Card key={item.title} {...item} />
+          ))}
+        </ul>
+      </section>
+
+      {/* 3. Rewards */}
+      {/* <section>
+        <Heading text="Pay bills, get" accent="rewarded" />
+
+        <ul className="mt-6 lg:mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {REWARDS.map((item) => (
+            <Card key={item.title} {...item} />
+          ))}
+        </ul>
+        <p aria-hidden="true" className="small-body2 mt-4 flex items-center justify-center gap-2">
+          Pay <ArrowRight className="size-4" /> Earn <ArrowRight className="size-4" /> Redeem
+        </p>
+      </section> */}
     </div>
   );
 }

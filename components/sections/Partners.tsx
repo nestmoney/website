@@ -5,7 +5,7 @@ import Image from "next/image";
 const PartnersSection = () => {
   return (
     <section
-      className="flex flex-col justify-center items-center w-full px-[32px] md:px-[0px]"
+      className="flex flex-col justify-center items-center w-full"
       aria-labelledby="partners-title"
     >
       <Image

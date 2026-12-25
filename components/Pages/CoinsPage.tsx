@@ -7,7 +7,7 @@ import Bold from "@/components/Typography/Bold";
 const PrivacyPage = ({ isMobile = false }: { isMobile?: boolean }) => {
     return (
         <section className="bg-bg w-full">
-            <div className="pb-12 site-container bg-bg mx-auto w-full max-w-[640px] px-[20px] flex flex-col gap-8">
+            <div className="pb-12 site-container bg-bg mx-auto w-full max-w-[640px] flex flex-col gap-8">
                 <Image
                     src="/coins_new.png"
                     alt="Nestcoin"
