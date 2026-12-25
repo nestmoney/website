@@ -139,7 +139,7 @@ function ActivityFeed({ items }: { items: Activity[] }) {
       onMouseLeave={() => (paused.current = false)}
       className="mt-auto flex min-h-18 items-center rounded-full bg-primary-blue py-2 pr-6 pl-2.5 text-white">
       <div
-        className={`flex w-full items-center gap-3 transition duration-300 motion-reduce:transition-none ${visible ? "translate-y-0 scale-100 opacity-100" : "translate-y-3 scale-95 opacity-0"
+        className={`flex w-full items-center gap-2 transition duration-300 motion-reduce:transition-none ${visible ? "translate-y-0 scale-100 opacity-100" : "translate-y-3 scale-95 opacity-0"
           }`}>
         <span className="relative shrink-0">
           <Image src={AVATAR[who]} alt="" width={48} height={48} unoptimized className="size-12 rounded-full object-cover ring-2 ring-white" />
@@ -197,7 +197,7 @@ export default function Offerings() {
             <ChevronLeft className="size-6" />
           </button>
 
-          <ul ref={listRef} className="flex min-w-0 flex-1 snap-x snap-mandatory gap-6 overflow-x-auto">
+          <ul ref={listRef} className="flex min-w-0 flex-1 snap-x snap-mandatory gap-4 lg:gap-6 overflow-x-auto">
             {SORTED_ISSUERS.map(({ name, logo, rate }) => (
               <li
                 key={name}
@@ -225,7 +225,7 @@ export default function Offerings() {
       <section>
         <Heading text="For you & your" accent="family" />
 
-        <ul className="mt-6 lg:mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <ul className="mt-6 lg:mt-12 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
           {FAMILY.map((item) => (
             <Card key={item.title} {...item} />
           ))}
