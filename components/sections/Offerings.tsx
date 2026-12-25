@@ -79,7 +79,7 @@ const REWARDS: CardProps[] = [
   { icon: "/nest/ic_gc.svg", title: "Redeem for gift cards", text: "Turn your coins into gift cards." },
 ];
 
-const CARD = "p-6 lg:p-6 rounded-[30px] lg:rounded-[40px] [corner-shape:squircle] border border-border bg-white";
+const CARD = "p-6 lg:p-6 rounded-[20px] lg:rounded-[40px] [corner-shape:squircle] border border-border bg-white";
 const ARROW = "shrink-0 rounded-full border border-border bg-white p-2 active:scale-95";
 
 function Heading({
