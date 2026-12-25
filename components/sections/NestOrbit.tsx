@@ -32,17 +32,12 @@ const RING_STYLES: CSSProperties[] = RING_OPACITY.map((opacity, ring) => ({
 }));
 
 const CSS = `
-.nest-orbit {
-    transform: rotate(var(--a)) translateX(var(--r)) rotate(calc(-1 * var(--a)));
-    animation: nest-orbit var(--nest-t) linear infinite;
-}
+.nest-spin { animation: nest-spin var(--nest-t) linear infinite; }
 .nest-pulse { animation: nest-pulse 3s ease-in-out infinite; }
-[data-paused] .nest-orbit, [data-paused] .nest-pulse { animation-play-state: paused; }
-@keyframes nest-orbit {
-    to { transform: rotate(calc(var(--a) + 360deg)) translateX(var(--r)) rotate(calc(-1 * var(--a) - 360deg)); }
-}
+[data-paused] .nest-spin, [data-paused] .nest-pulse { animation-play-state: paused; }
+@keyframes nest-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes nest-pulse { 50% { transform: scale(1.5); opacity: .5; } }
-@media (prefers-reduced-motion: reduce) { .nest-orbit, .nest-pulse { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .nest-spin, .nest-pulse { animation: none; } }
 `;
 
 
@@ -56,27 +51,35 @@ type OrbitRingProps = {
 };
 
 function OrbitRing({ items, radius, size, startDeg, reverse = false, imgClass = "object-contain" }: OrbitRingProps) {
-    return items.map((item, i) => (
-        <img
-            key={`${item.src}-${i}`}
-            src={item.src}
-            alt={item.alt}
-            loading="lazy"
-            decoding="async"
-            className={`nest-orbit pointer-events-none absolute aspect-square ${imgClass}`}
-            style={
-                {
-                    width: `${size}%`,
-                    left: `${50 - size / 2}%`,
-                    top: `${50 - size / 2}%`,
-                    animationDirection: reverse ? "reverse" : "normal",
-                    "--a": `${startDeg + (i * 360) / items.length}deg`,
-                    // translate % is relative to the image, so convert from container %
-                    "--r": `${(radius / size) * 100}%`,
-                } as CSSProperties
-            }
-        />
-    ));
+    return (
+        <div
+            className="nest-spin pointer-events-none absolute inset-0"
+            style={{ animationDirection: reverse ? "reverse" : "normal" }}
+        >
+            {items.map((item, i) => {
+                const angle = ((startDeg + (i * 360) / items.length) * Math.PI) / 180;
+                // rounded so server and client render the same string
+                const left = (50 + radius * Math.cos(angle) - size / 2).toFixed(3);
+                const top = (50 + radius * Math.sin(angle) - size / 2).toFixed(3);
+
+                return (
+                    <img
+                        key={`${item.src}-${i}`}
+                        src={item.src}
+                        alt={item.alt}
+                        className={`nest-spin absolute aspect-square ${imgClass}`}
+                        style={{
+                            width: `${size}%`,
+                            left: `${left}%`,
+                            top: `${top}%`,
+                            // opposite to the wrapper, so the image stays upright
+                            animationDirection: reverse ? "normal" : "reverse",
+                        }}
+                    />
+                );
+            })}
+        </div>
+    );
 }
 
 export default function NestOrbit({
@@ -128,7 +131,7 @@ export default function NestOrbit({
 
             <OrbitRing items={members} radius={radius(0)} size={16} startDeg={-135} imgClass="rounded-full object-cover" />
             <OrbitRing items={moneyElements} radius={radius(2)} size={6} startDeg={-60} reverse />
-            <OrbitRing items={outerMoneyElements} radius={radius(3)} size={8} startDeg={-90}/>
+            <OrbitRing items={outerMoneyElements} radius={radius(3)} size={8} startDeg={-90} />
         </div>
     );
 }
