@@ -6,15 +6,15 @@ import Image from "next/image";
 const STEPS = [
   {
     title: "Invest",
-    description: "Invest for yourself or on behalf of your family members, all in one app",
+    description: "Invest for yourself or on behalf of your family members, all in one app.",
   },
   {
     title: "Track",
-    description: "Track your family's investments together, while each stays linked to its owner",
+    description: "Track your family's investments together, while each stays linked to its owner.",
   },
   {
     title: "Grow",
-    description: "Grow your savings as a family, building discipline with every investment",
+    description: "Grow your savings as a family, building discipline with every investment.",
   },
 ];
 
@@ -24,18 +24,27 @@ const CARDS = [
 ];
 
 const STOP_COUNT = STEPS.length + 1;
-
+const SCROLL_PER_STEP = 50;
 const TOP_GAP = 2; // rem
 const PIN_HEIGHT = `calc(100svh - ${TOP_GAP * 2}rem)`;
-const SECTION_HEIGHT = `${STOP_COUNT * 50}svh`;
+const SECTION_HEIGHT = `${STOP_COUNT * SCROLL_PER_STEP}svh`;
 const STOP_SPACING = `calc((${SECTION_HEIGHT} - ${PIN_HEIGHT}) / ${STOP_COUNT - 1})`;
+
+function Collapse({ open, children }: { open: boolean; children: ReactNode }) {
+  return (
+    <div
+      className={`grid transition-[grid-template-rows] duration-300 motion-reduce:transition-none ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+      <div className="overflow-hidden">{children}</div>
+    </div>
+  );
+}
 
 export default function TogetherScroll({ heading }: { heading: ReactNode }) {
   const sectionRef = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const stopRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const targetRef = useRef<number | null>(null);
   const [stop, setStop] = useState(0);
-  const active = stop;
   const showTogether = stop === STEPS.length;
 
   useEffect(() => {
@@ -50,17 +59,37 @@ export default function TogetherScroll({ heading }: { heading: ReactNode }) {
       const top = parseFloat(getComputedStyle(pin).top) || 0;
       const scrolled = top - section.getBoundingClientRect().top;
       const progress = Math.max(0, Math.min(1, scrolled / range));
-      setStop(Math.round(progress * (STOP_COUNT - 1)));
+      const next = Math.round(progress * (STOP_COUNT - 1));
+
+      // while scrolling from a tap, ignore the steps in between
+      if (targetRef.current !== null && next !== targetRef.current) return;
+      targetRef.current = null;
+      setStop(next);
     };
+
+    // if the user starts scrolling themselves, take over
+    const release = () => {
+      targetRef.current = null;
+    };
+    const inputs = ["pointerdown", "touchstart", "wheel", "keydown"];
 
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
+    inputs.forEach((type) => window.addEventListener(type, release, { passive: true }));
+
     return () => {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
+      inputs.forEach((type) => window.removeEventListener(type, release));
     };
   }, []);
+
+  const goTo = (index: number) => {
+    targetRef.current = index;
+    setStop(index);
+    stopRefs.current[index]?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
     <section ref={sectionRef} className="relative" style={{ height: SECTION_HEIGHT }}>
@@ -88,7 +117,7 @@ export default function TogetherScroll({ heading }: { heading: ReactNode }) {
         <div className="flex flex-col md:flex-row flex-1 min-h-0 gap-4 md:gap-8 p-4 md:p-6 overflow-clip rounded-[12px] md:rounded-[20px] [corner-shape:squircle] border border-border bg-white">
           <ul className="flex flex-col md:basis-1/2 grow md:grow-0 shrink-0 gap-2 md:gap-4 pt-4 md:py-6 -ml-4 md:-ml-6 pl-6 md:pl-12 pr-4 md:pr-0">
             {STEPS.map(({ title, description }, index) => {
-              const isActive = index === active;
+              const isActive = index === stop;
               return (
                 <li key={title} className="relative">
                   <span
@@ -100,18 +129,15 @@ export default function TogetherScroll({ heading }: { heading: ReactNode }) {
                     <button
                       type="button"
                       aria-current={isActive ? "step" : undefined}
-                      onClick={() =>
-                        stopRefs.current[index]?.scrollIntoView({ behavior: "smooth" })
-                      }
+                      onClick={() => goTo(index)}
                       className={`text-left transition-colors duration-300 ${isActive ? "text-secondary" : "text-gray-300"}`}>
                       {title}
                     </button>
                   </h3>
 
-                  <div
-                    className={`small-body2 max-w-md overflow-hidden transition-[height] duration-300 motion-reduce:transition-none ${isActive ? "h-[2lh]" : "h-0"}`}>
-                    <p>{description}</p>
-                  </div>
+                  <Collapse open={isActive}>
+                    <p className="small-body2 max-w-md">{description}</p>
+                  </Collapse>
                 </li>
               );
             })}
@@ -119,6 +145,15 @@ export default function TogetherScroll({ heading }: { heading: ReactNode }) {
             <li
               className={`transition-[opacity,visibility] duration-300 motion-reduce:transition-none ${showTogether ? "visible opacity-100" : "invisible opacity-0"}`}>
               <h2 className="heading2 font-accent text-primary-blue">Together</h2>
+
+              {/* invisible copy keeps the list height when Grow closes */}
+              <div aria-hidden>
+                <Collapse open={showTogether}>
+                  <p className="small-body2 max-w-md invisible">
+                    {STEPS[STEPS.length - 1].description}
+                  </p>
+                </Collapse>
+              </div>
             </li>
           </ul>
 
