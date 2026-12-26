@@ -24,7 +24,7 @@ const CARDS = [
 ];
 
 const STOP_COUNT = STEPS.length + 1;
-const SCROLL_PER_STEP = 50;
+const SCROLL_PER_STEP = 60;
 const TOP_GAP = 2; // rem
 const PIN_HEIGHT = `calc(100svh - ${TOP_GAP * 2}rem)`;
 const SECTION_HEIGHT = `${STOP_COUNT * SCROLL_PER_STEP}svh`;

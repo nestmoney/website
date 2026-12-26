@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 
 export default function NestSection() {
   const reduceMotion = useReducedMotion();
@@ -11,7 +11,8 @@ export default function NestSection() {
     target: ref,
     offset: ["start end", "center center"],
   });
-  const y = useTransform(scrollYProgress, [0, 1], [200, 0]);
+  const rawY = useTransform(scrollYProgress, [0, 1], [200, 0]);
+  const y = useSpring(rawY, { stiffness: 300, damping: 40, mass: 0.5 });
 
   return (
     <section ref={ref} id="nest" className="scroll-mt-10 lg:scroll-mt-16">
@@ -41,12 +42,15 @@ export default function NestSection() {
             w-[311px] md:w-[435px] xl:w-[498px] h-auto max-w-none pointer-events-none"
           />
           {/* GIF */}
-          <motion.img
-            src="/nest_switch.gif"
-            alt="Nest switching animation"
-            className="relative z-10 w-[200px] md:w-[280px] xl:w-[320px] will-change-transform"
-            style={reduceMotion ? undefined : { y }}
-          />
+          <motion.div
+            className="relative z-10 will-change-transform"
+            style={reduceMotion ? undefined : { y }}>
+            <img
+              src="/nest_switch.gif"
+              alt="Nest switching animation"
+              className="block w-[200px] md:w-[280px] xl:w-[320px]"
+            />
+          </motion.div>
         </div>
       </div>
     </section>
