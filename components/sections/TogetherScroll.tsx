@@ -26,7 +26,10 @@ const CARDS = [
 const STOP_COUNT = STEPS.length + 1;
 const SCROLL_PER_STEP = 60;
 const TOP_GAP = 2; // rem
-const PIN_HEIGHT = `calc(100svh - ${TOP_GAP * 2}rem)`;
+
+const PIN_HEIGHT = `min(100svh - ${TOP_GAP * 2}rem, 48rem)`;
+const PIN_TOP = `calc((100svh - ${PIN_HEIGHT}) / 2)`;
+
 const SECTION_HEIGHT = `${STOP_COUNT * SCROLL_PER_STEP}svh`;
 const STOP_SPACING = `calc((${SECTION_HEIGHT} - ${PIN_HEIGHT}) / ${STOP_COUNT - 1})`;
 
@@ -103,7 +106,7 @@ export default function TogetherScroll({ heading }: { heading: ReactNode }) {
           className="pointer-events-none absolute left-0 h-px w-full"
           style={{
             top: `calc(${index} * ${STOP_SPACING})`,
-            scrollMarginTop: `${TOP_GAP}rem`,
+            scrollMarginTop: PIN_TOP,
           }}
         />
       ))}
@@ -111,11 +114,12 @@ export default function TogetherScroll({ heading }: { heading: ReactNode }) {
       <div
         ref={pinRef}
         className="sticky flex flex-col gap-4 md:gap-6 lg:gap-8"
-        style={{ top: `${TOP_GAP}rem`, height: PIN_HEIGHT }}>
+        style={{ top: PIN_TOP, height: PIN_HEIGHT }}>
         <header>{heading}</header>
 
         <div className="flex flex-col md:flex-row flex-1 min-h-0 gap-4 md:gap-8 p-4 md:p-6 overflow-clip rounded-[12px] md:rounded-[20px] [corner-shape:squircle] border border-border bg-white">
-          <ul className="flex flex-col md:basis-1/2 grow md:grow-0 shrink-0 gap-2 md:gap-4 pt-4 md:py-6 -ml-4 md:-ml-6 pl-6 md:pl-12 pr-4 md:pr-0">
+          {/* fixed height on mobile, so the images never resize between steps */}
+          <ul className="flex flex-col h-50 md:h-auto md:basis-1/2 shrink-0 gap-2 md:gap-4 pt-4 md:py-6 -ml-4 md:-ml-6 pl-6 md:pl-12 pr-4 md:pr-0">
             {STEPS.map(({ title, description }, index) => {
               const isActive = index === stop;
               return (
@@ -145,19 +149,10 @@ export default function TogetherScroll({ heading }: { heading: ReactNode }) {
             <li
               className={`transition-[opacity,visibility] duration-300 motion-reduce:transition-none ${showTogether ? "visible opacity-100" : "invisible opacity-0"}`}>
               <h2 className="heading2 font-accent text-primary-blue">Together</h2>
-
-              {/* invisible copy keeps the list height when Grow closes */}
-              <div aria-hidden>
-                <Collapse open={showTogether}>
-                  <p className="small-body2 max-w-md invisible">
-                    {STEPS[STEPS.length - 1].description}
-                  </p>
-                </Collapse>
-              </div>
             </li>
           </ul>
 
-          <div className="flex flex-col basis-[65%] md:basis-0 md:grow shrink min-w-0 min-h-0 gap-4">
+          <div className="flex flex-col grow basis-0 min-w-0 min-h-0 gap-4">
             {CARDS.map(({ src, alt, bg }) => (
               <div
                 key={src}
