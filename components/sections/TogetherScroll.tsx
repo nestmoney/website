@@ -117,7 +117,7 @@ export default function TogetherScroll({ heading }: { heading: ReactNode }) {
         <div className="flex flex-col md:flex-row flex-1 min-h-0 gap-4 md:gap-8 p-4 md:p-6 overflow-clip rounded-[12px] md:rounded-[20px] [corner-shape:squircle] border border-border bg-white">
           <ul className="flex flex-col md:basis-1/2 grow md:grow-0 shrink-0 gap-2 md:gap-4 pt-4 md:py-6 -ml-4 md:-ml-6 pl-6 md:pl-12 pr-4 md:pr-0">
             {STEPS.map(({ title, description }, index) => {
-              const isActive = index === Math.min(stop, STEPS.length - 1);
+              const isActive = index === stop;
               return (
                 <li key={title} className="relative">
                   <span
@@ -145,6 +145,15 @@ export default function TogetherScroll({ heading }: { heading: ReactNode }) {
             <li
               className={`transition-[opacity,visibility] duration-300 motion-reduce:transition-none ${showTogether ? "visible opacity-100" : "invisible opacity-0"}`}>
               <h2 className="heading2 font-accent text-primary-blue">Together</h2>
+
+              {/* invisible copy keeps the list height when Grow closes */}
+              <div aria-hidden>
+                <Collapse open={showTogether}>
+                  <p className="small-body2 max-w-md invisible">
+                    {STEPS[STEPS.length - 1].description}
+                  </p>
+                </Collapse>
+              </div>
             </li>
           </ul>
 
