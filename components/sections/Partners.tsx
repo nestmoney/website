@@ -5,14 +5,14 @@ import Image from "next/image";
 const PartnersSection = () => {
   return (
     <section
-      className="flex flex-col justify-center items-center w-full"
+      className="flex flex-col justify-center items-center py-4"
       aria-labelledby="partners-title"
     >
       <Image
-        src="/powered_by_footer.png"
+        src="/poweredbyy.png"
         alt="India's family finance app"
         width={2374}
-        height={367}
+        height={443}
         className="w-full h-auto object-cover"
         sizes="100vw"
       />
