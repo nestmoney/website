@@ -27,7 +27,7 @@ const STOP_COUNT = STEPS.length + 1;
 
 const TOP_GAP = 2; // rem
 const PIN_HEIGHT = `calc(100svh - ${TOP_GAP * 2}rem)`;
-const SECTION_HEIGHT = `${STOP_COUNT * 100}svh`;
+const SECTION_HEIGHT = `${STOP_COUNT * 50}svh`;
 const STOP_SPACING = `calc((${SECTION_HEIGHT} - ${PIN_HEIGHT}) / ${STOP_COUNT - 1})`;
 
 export default function TogetherScroll({ heading }: { heading: ReactNode }) {
