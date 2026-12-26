@@ -51,14 +51,20 @@ const LISTS: Record<string, Item[]> = {
   ],
 };
 
+// Soft edges on both sides
+const FADE = "pointer-events-none absolute inset-y-0 w-[10%] from-white to-transparent motion-reduce:hidden";
+
 export default function MovingList({ title }: { title: string }) {
-  const items = LISTS[title];
-  if (!items) return null;
+  const list = LISTS[title];
+  if (!list) return null;
+
+  // Repeat short lists so one copy is wide enough to fill the card
+  const items = list.length < 8 ? [...list, ...list] : list;
 
   return (
-    <div className="group/list mt-auto -mx-4 overflow-hidden py-1 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] motion-reduce:[mask-image:none] lg:-mx-6">
+    <div className="group relative mt-auto -mx-4 overflow-hidden py-1 lg:-mx-6">
       <div
-        className="flex w-max animate-[nest-marquee_linear_infinite] [@media(hover:hover)_and_(pointer:fine)]:group-hover/list:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none"
+        className="flex w-max animate-[nest-marquee_linear_infinite] will-change-transform pointer-fine:group-hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none"
         // More items take longer, so every row moves at a similar speed
         style={{ animationDuration: `${items.length * 3}s` }}
       >
@@ -69,10 +75,10 @@ export default function MovingList({ title }: { title: string }) {
             aria-hidden={copy === 1}
             className={`flex shrink-0 gap-2 pr-2 motion-reduce:shrink motion-reduce:flex-wrap motion-reduce:px-4 ${copy === 1 ? "motion-reduce:hidden" : ""}`}
           >
-            {items.map(([name, image]) => (
+            {items.map(([name, image], i) => (
               <li
-                key={name}
-                className="flex items-center gap-2 whitespace-nowrap rounded-full border border-border bg-white py-2 pl-3 pr-4 text-sm font-medium"
+                key={i}
+                className={`flex items-center gap-2 whitespace-nowrap rounded-full border border-border bg-white py-2 pr-4 pl-3 text-sm font-medium ${i >= list.length ? "motion-reduce:hidden" : ""}`}
               >
                 <Image src={image} alt="" width={28} height={28} loading="eager" className="size-7 shrink-0 object-contain" />
                 {name}
@@ -81,6 +87,9 @@ export default function MovingList({ title }: { title: string }) {
           </ul>
         ))}
       </div>
+
+      <span aria-hidden="true" className={`${FADE} left-0 bg-linear-to-r`} />
+      <span aria-hidden="true" className={`${FADE} right-0 bg-linear-to-l`} />
     </div>
   );
 }
