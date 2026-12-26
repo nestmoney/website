@@ -71,7 +71,7 @@ export default function TogetherScroll({ heading }: { heading: ReactNode }) {
             stopRefs.current[index] = node;
           }}
           aria-hidden
-          className="pointer-events-none absolute left-0 h-px w-full snap-start"
+          className="pointer-events-none absolute left-0 h-px w-full"
           style={{
             top: `calc(${index} * ${STOP_SPACING})`,
             scrollMarginTop: `${TOP_GAP}rem`,
