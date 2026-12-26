@@ -147,7 +147,7 @@ export default function RootLayout({
         <HomeOnly>
           <Hero />
         </HomeOnly>
-        <div className="bg-bg rounded-[30px] lg:rounded-[42px] overflow-hidden">
+        <div className="bg-bg rounded-[30px] lg:rounded-[42px]">
           {children}
         </div>
         <Footer />

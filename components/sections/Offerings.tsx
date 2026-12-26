@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import MovingList from "./MovingList";
+import TogetherScroll from "./TogetherScroll";
 
 const ISSUERS: { name: string; logo: string; rate: number }[] = [
   { name: "Shriram Finance", logo: "https://blostem-assets.s3.ap-south-1.amazonaws.com/assets/Bank_NBFC_Icons/Shriram-Squircle.png", rate: 8.8 },
@@ -138,7 +139,7 @@ function ActivityFeed({ items }: { items: Activity[] }) {
     <div
       onMouseEnter={() => (paused.current = true)}
       onMouseLeave={() => (paused.current = false)}
-      className="mt-auto flex min-h-18 items-center rounded-full bg-primary-blue py-2 pr-6 pl-2.5 text-white">
+      className="mx-auto mt-6 flex min-h-18 w-full max-w-lg items-center rounded-full bg-primary-blue py-2 pr-6 pl-2.5 text-white">
       <div
         className={`flex w-full items-center gap-2 transition duration-300 motion-reduce:transition-none ${visible ? "translate-y-0 scale-100 opacity-100" : "translate-y-3 scale-95 opacity-0"
           }`}>
@@ -176,7 +177,6 @@ function Card({ icon, title, text, feed }: CardProps) {
       <p className="small-body2 whitespace-pre-line mb-2">{text}</p>
 
       <MovingList title={title} />
-      {/* {feed && <ActivityFeed items={feed} />} */}
     </li>
   );
 }
@@ -191,15 +191,19 @@ export default function Offerings() {
 
   return (
     <div id="Offerings" className="w-full scroll-mt-16 flex flex-col gap-20 lg:gap-32">
-      {/* 1. Fixed deposits */}
+      {/* 1 */}
+      <TogetherScroll
+        heading={<Heading text="Build your savings" accent="as a team" br />}
+      />
+
+      {/* 2 */}
       <section>
-        <Heading text="Grow your savings" accent="as a team" br />
+        <h3 className="small-heading1 text-center">High interest rate fixed deposits</h3>
 
         <div className="mt-6 lg:mt-12 flex items-center gap-6">
           <button type="button" onClick={() => scroll(-1)} aria-label="Previous issuers" className={`${ARROW} hidden lg:block`}>
             <ChevronLeft className="size-6" />
           </button>
-
           <ul ref={listRef} className="flex min-w-0 flex-1 snap-x snap-mandatory gap-4 lg:gap-6 overflow-x-auto">
             {SORTED_ISSUERS.map(({ name, logo, rate }) => (
               <li
@@ -217,16 +221,17 @@ export default function Offerings() {
               </li>
             ))}
           </ul>
-
           <button type="button" onClick={() => scroll(1)} aria-label="Next issuers" className={`${ARROW} hidden lg:block`}>
             <ChevronRight className="size-6" />
           </button>
         </div>
       </section>
 
-      {/* 2. Family */}
+      {/* 3 */}
       <section>
         <Heading text="For you & your" accent="family" />
+
+        {/* {FAMILY[2].feed && <ActivityFeed items={FAMILY[2].feed} />} */}
 
         <ul className="mt-6 lg:mt-12 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
           {FAMILY.map((item) => (
@@ -235,7 +240,7 @@ export default function Offerings() {
         </ul>
       </section>
 
-      {/* 3. Rewards */}
+      {/* 4. Rewards */}
       {/* <section>
         <Heading text="Pay bills, get" accent="rewarded" />
 

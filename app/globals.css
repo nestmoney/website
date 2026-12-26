@@ -67,7 +67,7 @@
   }
 
   .heading2 {
-    @apply text-[24px] md:text-[40px] lg:text-[44px] xl:text-[52px] font-semibold text-secondary;
+    @apply text-[28px] md:text-[40px] lg:text-[44px] xl:text-[52px] font-semibold text-secondary;
   }
 
   .highlight {
