@@ -18,7 +18,7 @@ export default function NestSection() {
       <div className="flex lg:flex-row flex-col gap-12 justify-between items-center">
         <div
           className="flex flex-col gap-12 text-center lg:text-left
-          w-full max-w-[320px] md:max-w-[500px] lg:max-w-[500px] xl:max-w-[600px]
+          w-full max-w-[320px] md:max-w-[500px] xl:max-w-[600px]
           mx-auto lg:mx-0">
           <h2 className="heading2 font-accent">
             Nest is a shared space<br />for you and your family,<br />where everyone can<br />manage finances
@@ -27,7 +27,7 @@ export default function NestSection() {
 
           <div>
             <p className="small-heading1">Want privacy?</p>
-            <p className="small-body1">You can create separate Nests for different parts of your life</p>
+            <p className="small-body1">Create separate Nests for different parts of your life.</p>
           </div>
         </div>
 
@@ -37,19 +37,17 @@ export default function NestSection() {
             src="/gridlines.svg"
             alt=""
             aria-hidden="true"
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 
-            w-[311px] md:w-[435px] lg:w-[435px] xl:w-[498px] h-auto max-w-none pointer-events-none"
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2
+            w-[311px] md:w-[435px] xl:w-[498px] h-auto max-w-none pointer-events-none"
           />
           {/* GIF */}
           <motion.img
             src="/nest_switch.gif"
             alt="Nest switching animation"
-            className="relative z-10 w-[200px] md:w-[280px] lg:w-[280px] xl:w-[320px]
-            object-cover drop-shadow-[0_10px_20px_rgba(0,0,0,0.12)]"
+            className="relative z-10 w-[200px] md:w-[280px] xl:w-[320px] will-change-transform"
             style={reduceMotion ? undefined : { y }}
           />
         </div>
-
       </div>
     </section>
   );
