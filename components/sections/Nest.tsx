@@ -27,8 +27,8 @@ export default function NestSection() {
           </h2>
 
           <div>
-            <p className="small-heading1">Want privacy?</p>
-            <p className="small-body1">Create separate Nests for different parts of your life.</p>
+            <p className="small-heading1">Want some privacy?</p>
+            <p className="small-body1">You can create separate Nests for different parts of your life</p>
           </div>
         </div>
 

@@ -6,15 +6,15 @@ import Image from "next/image";
 const STEPS = [
   {
     title: "Invest",
-    description: "Invest for yourself or on behalf of your family members, all in one app.",
+    description: "Invest for yourself or on behalf of your family members, all in one app",
   },
   {
     title: "Track",
-    description: "Track your family's investments together, while each stays linked to its owner.",
+    description: "Track your family's investments together, while each stays linked to its owner",
   },
   {
     title: "Grow",
-    description: "Grow your savings as a family, building discipline with every investment.",
+    description: "Grow your savings as a family, building discipline with every investment",
   },
 ];
 
