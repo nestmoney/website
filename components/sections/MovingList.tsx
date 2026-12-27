@@ -43,6 +43,7 @@ const LISTS: Record<string, Item[]> = {
     ["Document", "/nsafe/doc.svg"],
   ],
   "Credit reports": [
+    ["Credit score", "/cr/sc.svg"],
     ["Payment history", "/cr/ph.svg"],
     ["Credit usage", "/cr/cu.svg"],
     ["Credit age", "/cr/ca.svg"],
