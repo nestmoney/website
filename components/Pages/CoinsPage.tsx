@@ -32,12 +32,12 @@ const CoinsPage = ({ isMobile = false }: { isMobile?: boolean }) => {
         @media (prefers-reduced-motion:reduce){.coin-float{animation:none}}
       `}</style>
 
-            <div className={`site-container flex flex-col gap-6 md:gap-12 ${isMobile ? "py-12" : "pt-6 pb-12"}`}>
+            <div className={`site-container flex flex-col gap-6 md:gap-12 ${isMobile ? 'pt-6 pb-12' : 'py-12'}`}>
 
                 <div className={`${card} !p-0 flex items-center justify-between overflow-hidden`}>
                     <Coins side="l" />
                     <Image
-                        src="/coinValue.png"
+                        src="/coinRight.png"
                         alt="Nest Coin value"
                         width={490}
                         height={600}
@@ -47,15 +47,19 @@ const CoinsPage = ({ isMobile = false }: { isMobile?: boolean }) => {
                     <Coins side="r" />
                 </div>
 
-                <div className="flex flex-col items-center gap-2 text-center">
-                    <h1 className="small-heading1 font-accent font-medium text-primary-blue">
+                <div className="flex flex-col items-center text-center">
+                    <p className="small-heading1 self-center rounded-full border border-border bg-white px-8 py-2">
+                        1 Nest coin = ₹1
+                    </p>
+
+                    <h1 className="mt-4 lg:mt-8 small-heading1 font-accent font-medium text-primary-blue">
                         Earn together, redeem together
                     </h1>
                     <p className="small-body1">
                         Nest coins are credited to the Nest and are accessible to all members
                         of that Nest. So every coin earned gets used
                     </p>
-                    <p className="small-heading1 mt-4 lg:mt-6">
+                    <p className="small-heading1 mt-4 lg:mt-8">
                         Nest coins <span className="text-primary-blue">never</span> expire!
                     </p>
                 </div>
