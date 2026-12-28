@@ -24,10 +24,10 @@ const MOMENTS: FamilyMoment[] = [
     description: "No follow ups needed",
   },
   {
-    icon: "/nest/mother.png",
-    label: "Bills & recharges",
-    title: "Recharged her mobile number",
-    description: "Double recharge avoided",
+    icon: "/nest/wife.png",
+    label: "Nest safe",
+    title: "Shared health insurance policy",
+    description: "Handy during an emergency",
   },
   {
     icon: "/nest/husband.png",
@@ -36,10 +36,10 @@ const MOMENTS: FamilyMoment[] = [
     description: "Raised a dispute in time",
   },
   {
-    icon: "/nest/wife.png",
-    label: "Nest safe",
-    title: "Shared health insurance policy",
-    description: "Handy during an emergency",
+    icon: "/nest/mother.png",
+    label: "Bills & recharges",
+    title: "Recharged mobile number",
+    description: "Double recharge avoided",
   },
 ];
 
