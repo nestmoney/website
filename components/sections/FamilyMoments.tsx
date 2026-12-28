@@ -61,6 +61,7 @@ export default function FamilyMoments({ items = MOMENTS, interval = 3000 }: Prop
   const [tabVisible, setTabVisible] = useState(true);
   const [inView, setInView] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
+  const remaining = useRef(interval); // ms left on the current card
   const count = items.length;
 
   // Track tab switching / minimising
@@ -79,11 +80,21 @@ export default function FamilyMoments({ items = MOMENTS, interval = 3000 }: Prop
     return () => observer.disconnect();
   }, [count]);
 
+  // A new card gets the full interval. Keep this above the timer effect
+  useEffect(() => {
+    remaining.current = interval;
+  }, [step, interval]);
+
+  // Advance one card, resuming with whatever time was left before a pause
   useEffect(() => {
     if (count < 2 || !tabVisible || !inView) return;
-    const timer = window.setInterval(() => setStep((s) => s + 1), interval);
-    return () => window.clearInterval(timer);
-  }, [count, interval, tabVisible, inView]);
+    const startedAt = Date.now();
+    const timer = window.setTimeout(() => setStep((s) => s + 1), remaining.current);
+    return () => {
+      window.clearTimeout(timer);
+      remaining.current = Math.max(0, remaining.current - (Date.now() - startedAt));
+    };
+  }, [step, count, interval, tabVisible, inView]);
 
   if (count === 0) return null;
   const current = step % count;
@@ -102,11 +113,12 @@ export default function FamilyMoments({ items = MOMENTS, interval = 3000 }: Prop
             <div
               key={item.title}
               aria-hidden={position !== 0}
-              className={`col-start-1 row-start-1 origin-bottom rounded-[12px] bg-white p-4 text-black shadow-xl transition-all duration-500 [corner-shape:squircle] motion-reduce:transition-none md:rounded-[20px] lg:p-6 ${STACK[Math.min(position, 3)]}`}>
-
+              className={`col-start-1 row-start-1 origin-bottom rounded-[12px] bg-white p-4 text-black shadow-xl transition-all duration-500 [corner-shape:squircle] motion-reduce:transition-none md:rounded-[20px] lg:p-6 ${STACK[Math.min(position, 3)]}`}
+            >
               <div
                 className={`flex items-center gap-3.5 transition-all duration-500 motion-reduce:transition-none ${position === 0 ? "translate-y-0 opacity-100 delay-150" : "translate-y-3 opacity-0"
-                  }`}>
+                  }`}
+              >
                 <Image
                   src={item.icon}
                   alt=""
@@ -120,7 +132,6 @@ export default function FamilyMoments({ items = MOMENTS, interval = 3000 }: Prop
                   <p className="small-heading2 pt-1">{item.title}</p>
                 </div>
               </div>
-
             </div>
           );
         })}
@@ -129,7 +140,8 @@ export default function FamilyMoments({ items = MOMENTS, interval = 3000 }: Prop
       {/* key remounts the text, so it animates on every change */}
       <p
         key={current}
-        className="small-heading1 flex min-h-[2lh] items-center justify-center text-center text-balance text-white transition-all delay-150 duration-500 starting:translate-y-3 starting:opacity-0 motion-reduce:transition-none">
+        className="small-heading1 flex min-h-[2lh] items-center justify-center text-center text-balance text-white transition-all delay-150 duration-500 starting:translate-y-3 starting:opacity-0 motion-reduce:transition-none"
+      >
         {items[current].description}
       </p>
     </section>
