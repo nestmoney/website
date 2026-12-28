@@ -32,7 +32,7 @@ const CoinsPage = ({ isMobile = false }: { isMobile?: boolean }) => {
         @media (prefers-reduced-motion:reduce){.coin-float{animation:none}}
       `}</style>
 
-            <div className={`site-container flex flex-col gap-6 md:gap-12 ${isMobile ? 'pt-6 pb-12' : 'py-12'}`}>
+            <div className={`site-container flex flex-col gap-6 md:gap-12 ${isMobile ? 'pb-12' : 'py-12'}`}>
 
                 <div className={`${card} !p-0 flex items-center justify-between overflow-hidden`}>
                     <Coins side="l" />
