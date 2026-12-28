@@ -56,7 +56,7 @@ const STACK = [
   "z-0 translate-y-4 scale-[.84] opacity-0",
 ];
 
-export default function FamilyMoments({ items = MOMENTS, interval = 3000 }: Props) {
+export default function FamilyMoments({ items = MOMENTS, interval = 2000 }: Props) {
   const [step, setStep] = useState(0);
   const [tabVisible, setTabVisible] = useState(true);
   const [inView, setInView] = useState(false);
