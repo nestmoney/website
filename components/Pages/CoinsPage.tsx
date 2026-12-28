@@ -84,7 +84,7 @@ const CoinsPage = ({ isMobile = false }: { isMobile?: boolean }) => {
                     <div className={card}>
                         <NamedSection heading="Redeem" className="small-heading1">
                             <NamedSubSection sl="1" className="small-body2">
-                                Get attractive discounts on Gift cards across 400+ top brands using Nest coins
+                                Redeem Nest coins for discounts on Gift cards across 400+ top brands
                             </NamedSubSection>
                         </NamedSection>
                     </div>
