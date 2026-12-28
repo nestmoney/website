@@ -7,58 +7,44 @@ export type FamilyMoment = {
   icon: string | StaticImageData;
   label: string;
   title: string;
-  showTick?: boolean;
   description: string;
 };
 
 const MOMENTS: FamilyMoment[] = [
   {
-    icon: "/bbps/ele.svg",
-    label: "Bills",
-    title: "Dad's electricity bill is paid",
-    showTick: true,
-    description: "Dad didn’t have to ask anyone for help.",
+    icon: "/nest/husband.png",
+    label: "Credit card bills",
+    title: "Paid spouse's credit card bill on time",
+    description: "Late fees avoided",
   },
   {
-    icon: "/bbps/ele.svg",
-    label: "Insurance",
-    title: "Mom's insurance premium is due",
-    showTick: true,
-    description: "A timely nudge, so her cover doesn’t lapse.",
+    icon: "/nest/father.png",
+    label: "Bills & recharges",
+    title: "Paid the electricity bill",
+    description: "No follow ups needed",
   },
   {
-    icon: "/bbps/ele.svg",
-    label: "Credit card",
-    title: "Your partner's credit card bill is paid",
-    showTick: true,
-    description: "No late fee, and no “did you pay it?”",
+    icon: "/nest/mother.png",
+    label: "Bills & recharges",
+    title: "Recharged her mobile number",
+    description: "Double recharge avoided",
   },
   {
-    icon: "/bbps/ele.svg",
+    icon: "/nest/husband.png",
+    label: "Credit reports",
+    title: "Unknown loan detected in Dad's report",
+    description: "Raised a dispute in time",
+  },
+  {
+    icon: "/nest/wife.png",
     label: "Nest safe",
-    title: "Mom added her health insurance policy",
-    showTick: true,
-    description: "At the hospital, nobody has to hunt for papers.",
-  },
-  {
-    icon: "/bbps/ele.svg",
-    label: "Nest Coins",
-    title: "Your family earned Nest Coins",
-    showTick: true,
-    description: "Paying on time gives something back to everyone.",
-  },
-  {
-    icon: "/bbps/ele.svg",
-    label: "Savings",
-    title: "Your family savings are growing",
-    showTick: true,
-    description: "More room for the things you’re planning together.",
+    title: "Shared health insurance policy",
+    description: "Handy during an emergency",
   },
 ];
 
 type Props = {
   items?: FamilyMoment[];
-  /** Time each moment stays on screen, in ms */
   interval?: number;
 };
 
@@ -72,19 +58,39 @@ const STACK = [
 
 export default function FamilyMoments({ items = MOMENTS, interval = 3000 }: Props) {
   const [step, setStep] = useState(0);
+  const [tabVisible, setTabVisible] = useState(true);
+  const [inView, setInView] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
   const count = items.length;
 
+  // Track tab switching / minimising
   useEffect(() => {
-    if (count < 2) return;
+    const update = () => setTabVisible(!document.hidden);
+    update();
+    document.addEventListener("visibilitychange", update);
+    return () => document.removeEventListener("visibilitychange", update);
+  }, []);
+
+  // Track whether the section is on screen
+  useEffect(() => {
+    if (!sectionRef.current) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+    observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, [count]);
+
+  useEffect(() => {
+    if (count < 2 || !tabVisible || !inView) return;
     const timer = window.setInterval(() => setStep((s) => s + 1), interval);
     return () => window.clearInterval(timer);
-  }, [count, interval]);
+  }, [count, interval, tabVisible, inView]);
 
   if (count === 0) return null;
   const current = step % count;
 
   return (
     <section
+      ref={sectionRef}
       aria-label="Family moments"
       className="mt-6 lg:mt-12 grid items-center gap-4 overflow-hidden rounded-[12px] border border-border bg-primary-blue p-8 [corner-shape:squircle] md:grid-cols-2 md:gap-12 md:rounded-[20px] lg:p-12"
     >
@@ -96,28 +102,34 @@ export default function FamilyMoments({ items = MOMENTS, interval = 3000 }: Prop
             <div
               key={item.title}
               aria-hidden={position !== 0}
-              className={`col-start-1 row-start-1 origin-bottom rounded-[12px] bg-white p-4 text-black shadow-xl transition-all duration-500 [corner-shape:squircle] motion-reduce:transition-none md:rounded-[20px] lg:p-6 ${STACK[Math.min(position, 3)]}`}
-            >
-              <div className={`flex items-center gap-3.5 ${position === 0 ? "" : "invisible"}`}>
-                <span className="grid size-12 shrink-0 place-items-center rounded-full bg-selection">
-                  <Image src={item.icon} alt="" width={28} height={28} loading="eager" />
-                </span>
-                <div>
-                  <small className="block text-xs text-gray-500">{item.label}</small>
-                  <p className="small-heading2">{item.title}</p>
+              className={`col-start-1 row-start-1 origin-bottom rounded-[12px] bg-white p-4 text-black shadow-xl transition-all duration-500 [corner-shape:squircle] motion-reduce:transition-none md:rounded-[20px] lg:p-6 ${STACK[Math.min(position, 3)]}`}>
+
+              <div
+                className={`flex items-center gap-3.5 transition-all duration-500 motion-reduce:transition-none ${position === 0 ? "translate-y-0 opacity-100 delay-150" : "translate-y-3 opacity-0"
+                  }`}>
+                <Image
+                  src={item.icon}
+                  alt=""
+                  width={48}
+                  height={48}
+                  loading="eager"
+                  className="size-12 shrink-0 rounded-full object-cover"
+                />
+                <div className="min-w-0">
+                  <small className="block text-xs text-secondary-text">{item.label}</small>
+                  <p className="small-heading2 pt-1">{item.title}</p>
                 </div>
-                {item.showTick && (
-                  <span aria-hidden="true" className="ml-auto grid size-5 shrink-0 place-items-center rounded-full bg-green text-xs text-white">
-                    ✓
-                  </span>
-                )}
               </div>
+
             </div>
           );
         })}
       </div>
 
-      <p className="small-heading1 flex min-h-[2lh] items-center justify-center text-center text-balance text-white">
+      {/* key remounts the text, so it animates on every change */}
+      <p
+        key={current}
+        className="small-heading1 flex min-h-[2lh] items-center justify-center text-center text-balance text-white transition-all delay-150 duration-500 starting:translate-y-3 starting:opacity-0 motion-reduce:transition-none">
         {items[current].description}
       </p>
     </section>

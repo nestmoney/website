@@ -27,7 +27,7 @@ export default function NestCoins() {
       <section className="relative mt-6 lg:mt-12 h-36 md:h-60 flex items-center justify-start overflow-hidden
       rounded-[12px] md:rounded-[20px] border border-border bg-white [corner-shape:squircle] lg:justify-center">
         <style>{`
-          @keyframes coin-float{from{transform:translateY(-4px)}to{transform:translateY(4px)}}
+          @keyframes coin-float{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
           .coin-float{animation:coin-float 2s ease-in-out infinite alternate}
           @media (prefers-reduced-motion:reduce){.coin-float{animation:none}}
         `}</style>

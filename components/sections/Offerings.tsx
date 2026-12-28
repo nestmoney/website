@@ -81,7 +81,7 @@ export default function Offerings() {
   return (
     <section id="Offerings" className="w-full scroll-mt-10 lg:scroll-mt-16">
       <Heading text="For you & your" accent="family" />
-      {/* <FamilyMoments /> */}
+      <FamilyMoments />
 
       <ul className="mt-6 lg:mt-12 grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
         {FAMILY.map((item) => (
