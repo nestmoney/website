@@ -24,13 +24,14 @@
 }
 
 @keyframes nest-marquee {
-  to { transform: translateX(-50%); }
+  to { transform: translate3d(-50%, 0, 0); }
 }
 
 body {
   -webkit-user-select: none;
   user-select: none;
-  -webkit-touch-callout: none; /* iOS long-press menu */
+  -webkit-touch-callout: none;
+  /* iOS long-press menu */
 }
 
 /* keep form fields usable */
@@ -92,8 +93,12 @@ img {
     @apply text-[24px] md:text-[32px] font-semibold text-secondary;
   }
 
+  .banner-heading {
+    @apply text-[16px] md:text-[32px] font-semibold;
+  }
+
   .small-heading1 {
-    @apply text-[20px] md:text-[24px] lg:text-[24px] xl:text-[28px] font-semibold text-secondary;
+    @apply text-[20px] md:text-[32px] font-semibold;
   }
 
   .small-body1 {

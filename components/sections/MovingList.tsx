@@ -52,21 +52,20 @@ const LISTS: Record<string, Item[]> = {
   ],
 };
 
-// Soft edges on both sides
-const FADE = "pointer-events-none absolute inset-y-0 w-[10%] from-white to-transparent motion-reduce:hidden";
+// Soft edges as overlays, which are cheaper to draw than a CSS mask
+const FADE =
+  "pointer-events-none absolute inset-y-0 w-[10%] from-white to-transparent motion-reduce:hidden";
 
 export default function MovingList({ title }: { title: string }) {
   const items = LISTS[title];
   if (!items) return null;
 
   return (
-    <div className="group/list @container mt-auto -mx-4 overflow-hidden py-1 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] motion-reduce:[mask-image:none] lg:-mx-6">
+    <div className="group/list @container relative mt-auto -mx-4 overflow-hidden py-1 lg:-mx-6">
       <div
         className="flex w-max animate-[nest-marquee_linear_infinite] will-change-transform pointer-fine:group-hover/list:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none"
-        // More items take longer, so every row moves at a similar speed
         style={{ animationDuration: `${items.length * 3}s` }}
       >
-        {/* Two copies make the loop seamless */}
         {[0, 1].map((copy) => (
           <ul
             key={copy}
@@ -78,13 +77,24 @@ export default function MovingList({ title }: { title: string }) {
                 key={name}
                 className="flex items-center gap-2 whitespace-nowrap rounded-full border border-border bg-white py-2 pr-4 pl-3 text-sm font-medium"
               >
-                <Image src={image} alt="" width={28} height={28} loading="eager" className="size-7 shrink-0 object-contain" />
+                <Image
+                  src={image}
+                  alt=""
+                  width={28}
+                  height={28}
+                  loading="eager"
+                  decoding="sync"
+                  className="size-7 shrink-0 object-contain"
+                />
                 {name}
               </li>
             ))}
           </ul>
         ))}
       </div>
+
+      <div aria-hidden="true" className={`${FADE} left-0 bg-linear-to-r`} />
+      <div aria-hidden="true" className={`${FADE} right-0 bg-linear-to-l`} />
     </div>
   );
 }

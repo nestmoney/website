@@ -29,7 +29,7 @@ const dmserifdisplay = DM_Serif_Display({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#oaoaoa",
+  themeColor: "#0a0a0a",
   colorScheme: "dark",
   viewportFit: "cover",
 };
@@ -107,7 +107,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/fav_icon",
+        url: "/fav_icon.png",
         alt: "Nest Money | India's family finance app",
       },
     ],

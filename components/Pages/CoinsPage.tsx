@@ -1,79 +1,122 @@
+import Image from "next/image";
+import Link from "next/link";
+import Bold from "@/components/Typography/Bold";
 import NamedSection from "@/components/Typography/NamedSection";
 import NamedSubSection from "@/components/Typography/NamedSubSection";
-import Link from "next/link";
-import Image from "next/image";
-import Bold from "@/components/Typography/Bold";
 
-const PrivacyPage = ({ isMobile = false }: { isMobile?: boolean }) => {
+const card =
+    "rounded-[12px] md:rounded-[20px] [corner-shape:squircle] border border-border bg-white p-4 md:p-6";
+
+function Coins({ side }: { side: "l" | "r" }) {
     return (
-        <section className="bg-bg w-full">
-            <div className="${isMobile ? 'py-12' : 'pt-6 pb-12'} site-container bg-bg max-w-[640px] flex flex-col gap-8">
-                <Image
-                    src="/coins_new.png"
-                    alt="Nestcoin"
-                    width={1883}
-                    height={835}
-                    priority
-                    className="w-full h-auto pt-4"
-                />
+        <Image
+            // source
+            src={`/coins-${side}.png`}
+            alt=""
+            width={671}
+            height={586}
+            loading="eager"
+            unoptimized
+            className="coin-float pointer-events-none w-auto h-24 md:h-36 lg:h-64"
+            style={{ animationDelay: side === "r" ? "-2.5s" : undefined }}
+        />
+    );
+}
 
-                <div className="text-center items-center flex flex-col gap-2">
-                    <h3 className="text-[18px] font-semibold text-primary-blue">
+const CoinsPage = ({ isMobile = false }: { isMobile?: boolean }) => {
+    return (
+        <section className="w-full bg-bg">
+            <style>{`
+        @keyframes coin-float{from{transform:translateY(-4px)}to{transform:translateY(4px)}}
+        .coin-float{animation:coin-float 2s ease-in-out infinite alternate}
+        @media (prefers-reduced-motion:reduce){.coin-float{animation:none}}
+      `}</style>
+
+            <div className={`site-container flex flex-col gap-6 md:gap-12 ${isMobile ? "py-12" : "pt-6 pb-12"}`}>
+
+                <div className={`${card} !p-0 flex items-center justify-between overflow-hidden`}>
+                    <Coins side="l" />
+                    <Image
+                        src="/coinValue.png"
+                        alt="Nest Coin value"
+                        width={490}
+                        height={600}
+                        loading="eager"
+                        className="h-auto w-16 md:w-36"
+                    />
+                    <Coins side="r" />
+                </div>
+
+                <div className="flex flex-col items-center gap-2 text-center">
+                    <h1 className="small-heading1 font-accent font-medium text-primary-blue">
                         Earn together, redeem together
-                    </h3>
-
-                    <p className="text-xs text-secondary-text">
-                        Nest Coins are credited to the Nest and are accessible to all members of that Nest. So every coin earned gets used.
+                    </h1>
+                    <p className="small-body1">
+                        Nest coins are credited to the Nest and are accessible to all members
+                        of that Nest. So every coin earned gets used
+                    </p>
+                    <p className="small-heading1 mt-4 lg:mt-6">
+                        Nest coins <span className="text-primary-blue">never</span> expire!
                     </p>
                 </div>
 
-                <h3 className="text-center items-center text-[18px] font-semibold text-secondary">
-                    Nest Coins{' '}
-                    <span className="text-primary-blue">
-                        never
-                    </span>
-                    {' '}expire!
-                </h3>
+                <div className="grid lg:grid-cols-2 gap-4 lg:gap-6">
+                    <div className={card}>
+                        <NamedSection heading="Earn" className="small-heading1">
+                            <NamedSubSection sl="1" className="small-body2">
+                                1% of the transaction value as Nest coins, on every bill payment
+                                and recharge. No limits!
+                            </NamedSubSection>
+                            <NamedSubSection sl="2" className="small-body2">
+                                250 Nest coins on successfully creating a Nest
+                            </NamedSubSection>
+                            <NamedSubSection sl="3" className="small-body2">
+                                250 Nest coins when a family member joins your Nest. Add or
+                                invite your family to earn more
+                            </NamedSubSection>
+                        </NamedSection>
+                    </div>
 
-                <NamedSection heading="Earn">
-                    <NamedSubSection sl="1">
-                        1% of the transaction value as Nest Coins, on every bill payment and recharge. No limits!
-                    </NamedSubSection>
-                    <NamedSubSection sl="3">
-                        250 Nest Coins on successfully creating a Nest.
-                    </NamedSubSection>
-                    <NamedSubSection sl="4">
-                        250 Nest Coins when a family member joins your Nest. Add or invite your family to earn more.
-                    </NamedSubSection>
-                </NamedSection>
+                    <div className={card}>
+                        <NamedSection heading="Redeem" className="small-heading1">
+                            <NamedSubSection sl="1" className="small-body2">
+                                Get attractive discounts on Gift cards across 400+ top brands using Nest coins
+                            </NamedSubSection>
+                        </NamedSection>
+                    </div>
+                </div>
 
-                <NamedSection heading="Redeem">
-                    <NamedSubSection sl="1">
-                        Redeem Nest Coins on Gift cards across 400+ top brands that you use almost daily.
-                    </NamedSubSection>
-                </NamedSection>
-
-                <p className="text-xs text-secondary-text">
-                    <Bold>Note:</Bold> Nest Coins are earned on successfully completed transactions on the platform. Nest Coins are not credited on transactions that fail, are reversed, refunded, cancelled, or disputed. Reward rates, per-transaction caps and eligible transaction types are as set out above.
-                </p>
-
-                <p className="text-xs text-secondary-text">
-                    Refer to our{" "}
-                    <Link
-                        href={isMobile ? "/mobile/terms#coins" : "/terms#coins"}
-                        className="font-medium text-primary-blue">
-                        Terms of Use
-                    </Link>{" "}
-                    and{" "}
-                    <Link
-                        href={isMobile ? "/mobile/privacy" : "/privacy"}
-                        className="font-medium text-primary-blue">
-                        Privacy Policy
-                    </Link>
-                    {" "} for more details
-                </p>
+                <div className="flex flex-col gap-2 pt-4">
+                    <p className="small-body2">
+                        <Bold>Note:</Bold> Nest coins are earned on successfully completed
+                        transactions on the platform. Nest coins are not credited on
+                        transactions that fail, are reversed, refunded, cancelled, or
+                        disputed. Reward rates, per-transaction caps and eligible transaction
+                        types are as set out above
+                    </p>
+                    <p className="small-body2">
+                        Refer to our{" "}
+                        <Link
+                            href={isMobile ? "/mobile/terms#coins" : "/terms#coins"}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-medium text-primary-blue">
+                            Terms of Use
+                        </Link>{" "}
+                        and{" "}
+                        <Link
+                            href={isMobile ? "/mobile/privacy" : "/privacy"}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-medium text-primary-blue">
+                            Privacy Policy
+                        </Link>{" "}
+                        for more details
+                    </p>
+                </div>
             </div>
         </section>
     );
 };
-export default PrivacyPage;
+
+export default CoinsPage;

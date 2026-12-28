@@ -24,7 +24,7 @@ const CARDS = [
 ];
 
 const STOP_COUNT = STEPS.length + 1;
-const SCROLL_PER_STEP = 60;
+const SCROLL_PER_STEP = 55;
 const TOP_GAP = 2; // rem
 
 const PIN_HEIGHT = `min(100svh - ${TOP_GAP * 2}rem, 48rem)`;
@@ -129,7 +129,7 @@ export default function TogetherScroll({ heading }: { heading: ReactNode }) {
                     className={`absolute top-0 -left-6 md:-left-12 w-1 h-8 md:h-12 rounded-r-full bg-primary-blue transition-opacity duration-300 ${isActive ? "opacity-100" : "opacity-0"}`}
                   />
 
-                  <h3 className="small-heading1">
+                  <h2 className="small-heading1">
                     <button
                       type="button"
                       aria-current={isActive ? "step" : undefined}
@@ -137,7 +137,7 @@ export default function TogetherScroll({ heading }: { heading: ReactNode }) {
                       className={`text-left transition-colors duration-300 ${isActive ? "text-secondary" : "text-gray-300"}`}>
                       {title}
                     </button>
-                  </h3>
+                  </h2>
 
                   <Collapse open={isActive}>
                     <p className="small-body2 max-w-md">{description}</p>
