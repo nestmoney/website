@@ -40,7 +40,8 @@ const PartnersSection = () => {
         />
       </div>
 
-      <div className="flex flex-col items-center justify-between w-full md:flex-row p-8 lg:p-12 gap-8 lg:gap-0 text-white 
+      <div className="flex flex-col items-center justify-between w-full md:flex-row gap-8 lg:gap-0 text-white
+      py-8 lg:py-12 px-4 lg:px-12
       rounded-[12px] md:rounded-[20px] border border-border bg-primary-blue [corner-shape:squircle]">
         <ul className="grid grid-cols-3 items-start justify-items-center w-full min-w-0 gap-2 md:flex-1 lg:flex lg:flex-none lg:justify-start lg:w-auto lg:gap-12">
           {badges.map(({ src, label, alt }) => (
