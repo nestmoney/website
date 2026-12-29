@@ -19,7 +19,7 @@ const STEPS = [
 ];
 const LAST = STEPS.length - 1;
 
-const SCROLL_PER_STEP = 55; // svh
+const SCROLL_PER_STEP = 60; // svh
 const TOP_GAP = 2; // rem
 
 const PIN_HEIGHT = `min(100svh - ${TOP_GAP * 2}rem, 48rem)`;
