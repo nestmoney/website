@@ -23,17 +23,17 @@ const Hero = () => {
     <section className="bg-secondary pt-20 lg:pt-12 pb-20 lg:pb-32 w-full" aria-labelledby="hero-title">
       {Links.playStore && Links.appStore && (
         <aside
-          className="fixed bottom-2 right-2 z-50 hidden md:flex size-26 items-center justify-center
+          className="fixed bottom-4 right-4 z-50 hidden md:flex size-36 items-center justify-center
           rounded-xl border-[3px] border-[#2b78ff33] bg-white origin-bottom-right
           transition-transform duration-300 ease-out hover:scale-200"
           aria-label="Download QR code"
         >
           <div className="relative size-[95%] overflow-hidden rounded-xl">
             <Image
-              src="/app_qr_code.png"
+              src="/app_qr.png"
               alt="Download QR code"
               fill
-              sizes="100px"
+              sizes="400px"
               className="object-contain"
             />
           </div>

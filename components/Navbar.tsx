@@ -48,7 +48,7 @@ const Navbar = () => {
             alt="Nest Money"
             width={1080}
             height={237}
-            className="h-[40px] w-auto md:h-[48px]"
+            className="w-auto h-[40px] md:h-[48px]"
           />
         </Link>
 

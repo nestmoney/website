@@ -16,14 +16,17 @@ const pages = [
 
 const emails = ["support@nestmoney.in", "postcards@nestmoney.in"];
 
+const START_YEAR = 2026;
+
 const Footer = () => {
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer
       id="links"
-      className="bg-secondary py-20 lg:py-32 text-secondary-text text-[12px] md:text-[14px]"
-    >
-      <div className="site-container flex flex-col">
+      className="py-20 lg:py-32 text-[12px] md:text-[14px] text-secondary-text bg-secondary">
 
+      <div className="site-container flex flex-col">
         {/* Logo and crafted line */}
         <div className="flex flex-col items-center mb-16 md:mb-30">
           <Image
@@ -40,35 +43,24 @@ const Footer = () => {
               width={20}
               height={20}
               alt="love"
-              className="h-auto w-3 md:w-5 animate-heartbeat"
+              className="w-3 h-auto md:w-5 animate-heartbeat"
             />
             for Indian families
           </p>
         </div>
 
-        {/* Everything below the logo shares the same gap */}
         <div className="flex flex-col gap-10">
-          <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between">
-
-            {/* Tagline and download button */}
-            <div className="flex w-fit flex-col gap-4">
-              <Image
-                src="/security.png"
-                width={1116}
-                height={200}
-                alt="India's family finance app"
-                className="h-auto w-0 min-w-full"
-              />
-              <DownloadBtn isFooter />
-            </div>
-
+          <div className="flex flex-col-reverse gap-10 lg:flex-row-reverse lg:items-start lg:justify-between">
             {/* Contact and links */}
-            <div className="flex flex-col gap-10 sm:flex-row">
-              <address className="not-italic space-y-3">
+            <div className="flex flex-col gap-10 sm:flex-row sm:gap-20">
+              <address className="space-y-3 not-italic">
                 <p className="font-semibold text-white">Contact us</p>
                 {emails.map((email) => (
                   <p key={email}>
-                    <a href={`mailto:${email}`} className="transition-colors hover:text-white">
+                    <a
+                      href={`mailto:${email}`}
+                      className="transition-colors hover:text-white"
+                    >
                       {email}
                     </a>
                   </p>
@@ -93,38 +85,39 @@ const Footer = () => {
                 </ul>
               </nav>
             </div>
+
+            {/* Download button and socials */}
+            <div className="flex flex-col items-start w-fit gap-6">
+              <DownloadBtn isFooter />
+              <ul className="flex gap-6">
+                {socials.map((social) => (
+                  <li key={social.alt}>
+                    <a
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={social.alt}
+                      className="block transition-colors hover:text-white">
+                      <span
+                        aria-hidden="true"
+                        className="block size-5 bg-current"
+                        style={{ mask: `url(${social.src}) center / contain no-repeat` }}
+                      />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
-
-          {/* Company name and socials */}
-          <div className="flex flex-col-reverse items-start gap-4 md:flex-row md:items-center md:justify-between">
-            <p className="transition-colors">
-              © {new Date().getFullYear()} Legentree Technologies Pvt Ltd
+          {/* Company name */}
+          <div className="pt-8 border-t border-white/10">
+            <p className="lg:text-right">
+              © {START_YEAR}
+              {currentYear > START_YEAR && `-${currentYear}`} Legentree Technologies Pvt Ltd
             </p>
-
-            <ul className="flex gap-5">
-              {socials.map((social) => (
-                <li key={social.alt}>
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.alt}
-                    className="block transition-colors hover:text-white"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="block size-5 bg-current"
-                      style={{ mask: `url(${social.src}) center / contain no-repeat` }}
-                    />
-                  </a>
-                </li>
-              ))}
-            </ul>
           </div>
-
         </div>
-
       </div>
     </footer>
   );
