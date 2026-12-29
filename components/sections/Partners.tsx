@@ -18,13 +18,13 @@ const PartnersSection = () => {
       {/* rounded-[12px] md:rounded-[20px] border border-border bg-white [corner-shape:squircle] */}
 
       <div className="flex w-full flex-col items-center gap-8 md:gap-12 pb-8 lg:pb-12">
-        <Image
+        {/* <Image
           src="/nm_logo_dark.png"
           alt="Nest Money"
           width={1080}
           height={250}
           className="h-[40px] md:h-[48px] w-auto"
-        />
+        /> */}
 
         <h2 id="partners-title" className="sr-only">
           India&rsquo;s family finance app
