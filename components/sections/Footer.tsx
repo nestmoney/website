@@ -49,75 +49,68 @@ const Footer = () => {
           </p>
         </div>
 
-        <div className="flex flex-col gap-10">
-          <div className="flex flex-col-reverse gap-10 lg:flex-row-reverse lg:items-start lg:justify-between">
-            {/* Contact and links */}
-            <div className="flex flex-col gap-10 sm:flex-row sm:gap-20">
-              <address className="space-y-3 not-italic">
-                <p className="font-semibold text-white">Contact us</p>
-                {emails.map((email) => (
-                  <p key={email}>
-                    <a
-                      href={`mailto:${email}`}
-                      className="transition-colors hover:text-white"
-                    >
-                      {email}
-                    </a>
-                  </p>
-                ))}
-              </address>
+        <div className="flex flex-col gap-10 lg:flex-row-reverse lg:items-end lg:justify-between">
+          {/* Contact and links */}
+          <div className="flex flex-col gap-10 sm:flex-row sm:gap-20">
+            <address className="space-y-3 not-italic">
+              <p className="font-semibold text-white">Contact us</p>
+              {emails.map((email) => (
+                <p key={email}>
+                  <a href={`mailto:${email}`} className="transition-colors hover:text-white">
+                    {email}
+                  </a>
+                </p>
+              ))}
+            </address>
 
-              <nav className="space-y-3" aria-label="Footer">
-                <p className="font-semibold text-white">Links</p>
-                <ul className="space-y-3">
-                  {pages.map((page) => (
-                    <li key={page.href}>
-                      <Link
-                        href={page.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="transition-colors hover:text-white"
-                      >
-                        {page.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            </div>
-
-            {/* Download button and socials */}
-            <div className="flex flex-col items-start w-fit gap-6">
-              <DownloadBtn isFooter />
-              <ul className="flex gap-6">
-                {socials.map((social) => (
-                  <li key={social.alt}>
-                    <a
-                      href={social.href}
+            <nav className="space-y-3" aria-label="Footer">
+              <p className="font-semibold text-white">Links</p>
+              <ul className="space-y-3">
+                {pages.map((page) => (
+                  <li key={page.href}>
+                    <Link
+                      href={page.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={social.alt}
-                      className="block transition-colors hover:text-white">
-                      <span
-                        aria-hidden="true"
-                        className="block size-5 bg-current"
-                        style={{ mask: `url(${social.src}) center / contain no-repeat` }}
-                      />
-                    </a>
+                      className="transition-colors hover:text-white"
+                    >
+                      {page.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
           </div>
 
-          {/* Company name */}
-          <div className="pt-8 border-t border-white/10">
-            <p className="lg:text-right">
+          {/* Socials and copyright */}
+          <div className="flex flex-col items-start gap-6">
+            <ul className="flex gap-6">
+              {socials.map((social) => (
+                <li key={social.alt}>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.alt}
+                    className="block transition-colors hover:text-white"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="block size-5 bg-current"
+                      style={{ mask: `url(${social.src}) center / contain no-repeat` }}
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <p>
               © {START_YEAR}
               {currentYear > START_YEAR && `-${currentYear}`} Legentree Technologies Pvt Ltd
             </p>
           </div>
         </div>
+
       </div>
     </footer>
   );

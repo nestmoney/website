@@ -46,17 +46,14 @@ const PartnersSection = () => {
           {badges.map(({ src, label, alt }) => (
             <li
               key={src}
-              className="flex flex-col items-center w-full min-w-0 gap-0 lg:w-auto text-center text-xs font-medium"
-            >
-              <span className="flex items-center justify-center shrink-0 w-12 h-12">
-                <Image
-                  src={src}
-                  alt={alt}
-                  width={200}
-                  height={200}
-                  className="w-auto h-auto max-w-full max-h-full"
-                />
-              </span>
+              className="flex flex-col items-center w-full gap-2 min-w-0 lg:w-auto text-center text-xs font-medium">
+              <Image
+                src={src}
+                alt={alt}
+                width={200}
+                height={200}
+                className="w-auto h-8 lg:h-8 max-w-full object-contain"
+              />
               <span className="text-balance">{label}</span>
             </li>
           ))}
