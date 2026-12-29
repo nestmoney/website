@@ -27,7 +27,7 @@ const CoinsPage = ({ isMobile = false }: { isMobile?: boolean }) => {
     return (
         <section className="w-full bg-bg">
             <style>{`
-        @keyframes coin-float{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+        @keyframes coin-float{from{transform:translateY(-4px)}to{transform:translateY(4px)}}
         .coin-float{animation:coin-float 2s ease-in-out infinite alternate}
         @media (prefers-reduced-motion:reduce){.coin-float{animation:none}}
       `}</style>
