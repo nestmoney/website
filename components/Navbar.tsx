@@ -10,6 +10,7 @@ import { Menu } from "lucide-react";
 const NAV_ITEMS = [
   { id: "nest", label: "Nest" },
   { id: "Offerings", label: "Offerings" },
+  { id: "Savings", label: "Investments" },
   { id: "links", label: "Links" },
 ];
 
